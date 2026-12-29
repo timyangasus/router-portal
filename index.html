@@ -7691,6 +7691,9 @@ body.tp-portal #tp-auth-decision, body.tp-portal #tp-dec { right:20px; bottom:20
 .acc-pending .ap-h i { width:8px; height:8px; border-radius:50%; background:#e08a00; animation:tp-pulse-link 1.6s ease-in-out infinite; }
 .acc-pending .ap-btns { display:flex; gap:16px; margin-top:8px; }
 .acc-pending .ap-btns button { border:none; background:none; color:#1565C0; font-size:12.5px; font-weight:600; cursor:pointer; padding:0; }
+.tp-notify { display:flex; align-items:flex-start; gap:9px; text-align:left; background:#eef4fd; border-radius:12px; padding:11px 13px; margin:14px auto 0; max-width:310px; font-size:13px; color:#33506f; line-height:1.55; }
+.tp-notify svg { flex:none; margin-top:2px; }
+.tp-notify b { color:#1c1c1e; }
 .tp-mailmock { border:1px solid #dde1e7; border-radius:12px; padding:12px 14px; background:#fafbfc; margin-top:6px; text-align:left; }
 .tp-mm-tag { font-size:11px; color:#8a8f98; margin-bottom:6px; }
 .tp-mm-subj { font-weight:600; font-size:13.5px; margin-bottom:6px; }
@@ -7874,6 +7877,10 @@ function tpFmtKey(s) { return s.replace(/(.{4})/g, '$1 ').trim(); }
 function tpMaskedEmail() {
   const e = tp.email || (tpCond.hasEmail ? TP_EMAIL : tp.emailDraft) || TP_EMAIL; const [u, d] = e.split('@');
   return e === TP_EMAIL ? TP_EMAIL_MASK : u.slice(0, 2) + '****@' + (d || '');
+}
+// 雙因開啟／換發／關閉、重設管理員密碼：完成頁都要明講「已寄出通知信」（寄到帳號信箱）
+function tpNotifyHtml(what, full) {
+  return `<div class="tp-notify"${full ? ' style="max-width:none;margin:12px 0 0;"' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#1565C0" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>已寄出「${what}」通知信到 <b>${tpMaskedEmail()}</b>。</span></div>`;
 }
 // 示範用 TOTP：每 30 秒一組，前後各 1 格有效，用過的不再接受（不是真的 HMAC-SHA1，只用來示範規則）
 let tpSkew = 0;   // 示範用：快轉驗證器時間（毫秒）
@@ -8183,14 +8190,17 @@ const TP_SCREENS = {
         <div class="tfa-h">${rc ? '已換發新的驗證器' : '雙因驗證已開啟'}</div>
         <div class="tfa-p">${rc ? '舊的驗證器已失效，之後請用新的驗證器取得 6 碼。' : '之後忘記路由器管理員密碼，可以用驗證器上的 6 碼自行重設。'}</div>
         ${!rc && tp.emailNew ? `<div class="tp-ok-badge" style="justify-content:center;font-size:14px;">${tpCheckIc(20)}Email ${tpMaskedEmail()} 已綁定</div>` : ''}
+        ${tpNotifyHtml(rc ? '已換發驗證器' : '雙因驗證已開啟')}
       </div>`,
       footer: tpBtn('完成', 'tpExit()') });
   },
   'off-done'() {
     return tpPage({ left:'close', onLeft:'tpExit()', body:`
-      ${tpHero('check', 'green')}
-      <div class="tfa-h">雙因驗證已關閉</div>
-      <div class="tfa-p">通知信已寄到 ${tpMaskedEmail()}。</div>`,
+      <div class="tp-done">
+        ${tpHero('check', 'green')}
+        <div class="tfa-h">雙因驗證已關閉</div>
+        ${tpNotifyHtml('雙因驗證已關閉')}
+      </div>`,
       footer: tpBtn('完成', 'tpExit()') });
   },
   // 5_020 管理（已開啟）
@@ -8312,8 +8322,8 @@ const TP_SCREENS = {
       <ul class="tfa-list">
         <li><span class="tfa-num">✓</span><span>新密碼已寫入路由器</span></li>
         <li><span class="tfa-num">✓</span><span>舊的登入已清除</span></li>
-        <li><span class="tfa-num">✓</span><span>通知信已寄到 ${tpMaskedEmail()}</span></li>
-      </ul>`,
+      </ul>
+      ${tpNotifyHtml('管理員密碼已重設', true)}`,
       footer: tpBtn('完成', "tpExit()") });
   },
   'rs-denied'() {
