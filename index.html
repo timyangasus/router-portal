@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>ASUS Expert Site Manager</title>
+<title>ASUS Router Portal</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -1445,7 +1445,7 @@ body {
 .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* Rich toast with title/description/action -- used by the Floor Planner desktop
-   app's "Local" save to offer a shortcut into ASUS Site Manager management. */
+   app's "Local" save to offer a shortcut into ASUS Router Portal management. */
 .fpapp-save-toast {
   position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%) translateY(12px);
   background: #1a1a1a; color: #fff; font-size: 13px; line-height: 1.7;
@@ -1467,10 +1467,10 @@ body {
 .fpapp-save-toast.fpapp-toast-closable .fpapp-toast-close { display: block; }
 .fpapp-save-toast.fpapp-toast-closable { padding-right: 40px; }
 
-/* ── ASUS Site Manager welcome / loading page ── */
+/* ── ASUS Router Portal welcome / loading page ── */
 /* ── "New window opening" animation: plays once whenever the Site Manager
    welcome page or the sign-up screen first appears, since both represent a
-   different website (ASUS Site Manager) than the router's own local admin
+   different website (ASUS Router Portal) than the router's own local admin
    page, which never gets this animation. ── */
 @keyframes pin-code-window-open {
   from { opacity: 0; transform: scale(0.9) translateY(10px); }
@@ -2537,13 +2537,13 @@ body {
       <div class="pin-code-router-submenu-item">Administration</div>
       <div class="pin-code-router-submenu-item">System Log</div>
       <div class="pin-code-router-submenu-item">Network Tools</div>
-      <div class="pin-code-router-submenu-item active">ASUS Site Manager</div>
+      <div class="pin-code-router-submenu-item active">ASUS Router Portal</div>
     </div>
 
     <div class="pin-code-router-content">
       <div class="pin-code-tabs">
         <div class="pin-code-tab active">PIN Code</div>
-        <div class="pin-code-tab">Site Manager</div>
+        <div class="pin-code-tab">ASUS Router Portal</div>
       </div>
 
       <div class="pin-code-hint-bar">Use the PIN code to establish a connection on ASUS Multiple Site utility</div>
@@ -2608,7 +2608,7 @@ body {
   </div>
 </div>
 
-<!-- ── ASUS Site Manager welcome / loading page ── -->
+<!-- ── ASUS Router Portal welcome / loading page ── -->
 <div id="page-pincode-welcome">
   <div class="pin-code-welcome-decor" style="top:20%; left:30%;"><svg width="22" height="22" viewBox="0 -960 960 960"><path fill="#bbb" d="M240-160q-66 0-113-47t-47-113q0-59 34.5-104.5T200-486q7-77 65-129t135-52q75 0 127.5 52.5T580-489q77 6 128.5 62T760-300q0 58-41 99t-99 41H240Z"/></svg></div>
   <div class="pin-code-welcome-decor" style="top:22%; right:24%;"><svg width="22" height="22" viewBox="0 -960 960 960"><path fill="#bbb" d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Z"/></svg></div>
@@ -2683,7 +2683,7 @@ body {
             </div>
             <div class="fpapp-save-dropdown-item" onclick="fpAppChooseSaveTarget(true)">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 18a4 4 0 01-1-7.9 5 5 0 019.6-2A4.5 4.5 0 0119 15.5a4 4 0 01-4 3.5H6z" stroke="#555" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span class="fpapp-lbl-v1">由 ASUS Site Manager 管理</span><span class="fpapp-lbl-v2">Cloud management</span>
+              <span class="fpapp-lbl-v1">由 ASUS Router Portal 管理</span><span class="fpapp-lbl-v2">Cloud management</span>
             </div>
           </div>
         </div>
@@ -2855,7 +2855,7 @@ body {
   </div>
 </div>
 
-<!-- Floor Planner desktop app -- intro shown before jumping into ASUS Site Manager management -->
+<!-- Floor Planner desktop app -- intro shown before jumping into ASUS Router Portal management -->
 <div class="newsite-overlay" id="fpapp-sitemanager-intro-overlay">
   <div class="newsite-dialog">
     <button class="pin-binding-close" onclick="fpAppCloseSiteManagerIntro()">&times;</button>
@@ -2863,7 +2863,7 @@ body {
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 18a4 4 0 01-1-7.9 5 5 0 019.6-2A4.5 4.5 0 0119 15.5a4 4 0 01-4 3.5H6z" stroke="#1565C0" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </div>
     <div class="newsite-dialog-title">使用 ASUS VIP 帳號管理 Floor Planner</div>
-    <div class="newsite-dialog-body">使用 ASUS Site Manager，您的 Floor Planner 檔案將透過目前登入的 ASUS VIP 帳號進行管理與同步。</div>
+    <div class="newsite-dialog-body">使用 ASUS Router Portal，您的 Floor Planner 檔案將透過目前登入的 ASUS VIP 帳號進行管理與同步。</div>
     <div class="newsite-dialog-btns">
       <button class="newsite-confirm" onclick="fpAppConfirmSiteManagerIntro()" style="width:100%;">繼續</button>
     </div>
@@ -2942,8 +2942,8 @@ body {
       <span class="pin-binding-icon-circle"><svg width="20" height="20" viewBox="0 -960 960 960"><path fill="#1565C0" d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"/></svg></span>
     </div>
     <div class="pin-code-display-box" style="margin:0 auto 18px;width:fit-content;">346 523</div>
-    <div class="pin-binding-text">使用此 PIN Code 將裝置綁定至 ASUS Site Manager。<br>點擊「開啟 ASUS Site Manager」後，請登入 ASUS VIP 帳號，系統將自動完成此裝置的綁定。</div>
-    <button class="pin-binding-primary-btn" onclick="goToBindingLoginStep()">開啟 ASUS Site Manager</button>
+    <div class="pin-binding-text">使用此 PIN Code 將裝置綁定至 ASUS Router Portal。<br>點擊「開啟 ASUS Router Portal」後，請登入 ASUS VIP 帳號，系統將自動完成此裝置的綁定。</div>
+    <button class="pin-binding-primary-btn" onclick="goToBindingLoginStep()">開啟 ASUS Router Portal</button>
   </div>
 </div>
 
@@ -2952,7 +2952,7 @@ body {
 <div class="pin-flow-decision" id="pin-binding-login-overlay">
   <button class="pin-flow-decision-close" onclick="closeLoginStateSelector()">&times;</button>
   <span class="pin-flow-decision-tag">DEMO 流程判斷</span>
-  <div class="pin-flow-decision-title">選擇 ASUS Site Manager 帳號綁定狀態</div>
+  <div class="pin-flow-decision-title">選擇 ASUS Router Portal 帳號綁定狀態</div>
   <div class="pin-flow-decision-options">
     <button class="pin-flow-decision-option" onclick="chooseLoginState(true)">已綁定</button>
     <button class="pin-flow-decision-option" onclick="chooseLoginState(false)">未綁定</button>
@@ -3000,7 +3000,7 @@ body {
   <div class="titlebar-dots">
     <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
   </div>
-  <span class="titlebar-title">ASUS Expert Site Manager</span>
+  <span class="titlebar-title">ASUS Router Portal</span>
 </div>
 
 <div class="sidebar">
@@ -3073,9 +3073,9 @@ body {
           </div>
           <div class="sitelist-empty-brand">
             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAA2CAYAAABeFWCFAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABUVJREFUeAG1mU9oHFUYwL/vbYglwfoXRXpJNluhh2Y3ngTJdmuk4KW2HoSeaiEeBEsaPJlS2h5K25MGzE1I1EMvitGTHko3TUSK0EzXFApJNuMt5mLAxCZ053393mx2d3ay8+fNvP4umXkzO/PL2+/P2xmEZ8Cb+XcP1dCZAaLHYAqStwQYxhWF2vdA8CqYgkWrlYVbXWCQpijAIb6DAATB0hLSQHBbiapNYzOby71/sCXqIvniqWYXEarVyt3Jxr4xWadn+ztoibpIgl5Izkav3LzoHTAim80Xb/AsHOlw6ACPJwm1DXJ2L1YqlW3vYGrZ/vzwef5zOuCwiteDoIcrurZ07x//gVSyShQBPws7hwhfhJjwtbaDRBWJZQcKxbNRonUoEzcUhHQCRd3jkIDs0dJ7RDAR83RVvrojzyKaXP5roRp+IU0Ov1U8Ahl5HfR4OfSoW/Tnb0MEWrKq6DsOTPFMaSUNAfYEH6x3J4hBbNn27qQLcdjS8/tuTvRLXFH3/DgnpROt459dtr+3Upn/BjSIlFVt9AnVpiCFqAIRX2ltQ5W701egSaSs7N2eCOhOWhCRw9dRsb4ha7vX/d0pDqH1LztYvMzz8BEYgsvdf+TshNbSMAJlXVGEKyraTJFB8eFyQlFFxzBg0bG6qEGQxpetsgUpQP9ArlAqSZJ3wCQIV6vW3SuQkjbZvkKpT5Bc5M3Yi48Yd5hk0Qv+YXdSwCkgibzaJ6S/BYjyilUuB1/KQzZ/bI0/1gfmTK3qg7kh8ElyZbhMQKWAD9mIdHXVmp/xH2jG7ECh9LFZUbAl4nHvgMoFFWIhooo+XlZO1ytRO60EI/oAzGF3ozhuW+XNxgBPxin+HuM3Ak5wv3BTNuK/1WFTiT6yynZj4HChVCCS06ALC6uwaey6spxYKqGMJBWiOOcVVUnrEP2U9Po8iWcb22YfcnCJWrXKs43denWhO2lygZPxVGPbld2LrU1IQ4daKtwZTZ20zW9EeG72LSSEV1SzflFOji9ZtAAGacpKECpTE8wuWg7gOe/I3rriAhgBmy26KcuhwMVYjIMeXKLwtLdEGV9XIM01NtsSjJNjhoX5gQXaEH0Vq1OJ0qqlMeiuf+MuGf/Bf9ftRy+80f8z/0cv8XOBTiVtk4VuShSfch9fbwyqzOcff3/w5gEwBSftsjU329qNwC3oe8K8+LW9M+kVTVui9nkilletubZ2HSkbhWooLLpofl0hhry5oEjdFDJE06ZF/euKBqmefPfni5/vrSnSNZQWW/6k9ZI4DHJDxZOS8DwvUIw96heZzCer98srQccT3Sg3+M7bUsKo+97AELwGuBkmqtB/MHd0JEvYNba3u83vOFLPLHGrtysLv0adpyU7MHjiNZmpfcFx2nxXwGWtBilwRTv8hOlEbFklCmL3Gn9dr3vH+SnLE0jOj3FFFbFkg0RdiHb4hZd+1yL8fe3B/Nc6H4mUHRw80QtiZ6KjaOO+HLugA4mVHkfcAE0iZbfEzig/o8qGnoSwCzHhhFyn5/DSw4flLdAkVDZXGB7laRuBKAgc9eMr6jQlKrtx3P6ztQDSIfAG2aFjZ7jon4SYIIVXhbSiis4P5liU32WeAS0oUJZFtzCDl9KIKvYV9OzQ8Ii+qDJCh2eXw5v2tXBJzpR9f2EFUtI2s6o7gcQxSIIbBtTd4Q5TcbpTHFrPulR3ErVrkAJuEG2hoLrT2uL8D2AIV7ZZ9D1tNAn8RuZ//ink/lTSaaNxEaHdSRcVCqjiFn8zLarooszuCF9+iW+yBCaQ2GNX5rS7UxyeAt83Pz5e5SReAAAAAElFTkSuQmCC" alt="">
-            <span>ASUS Expert Site Manager</span>
+            <span>ASUS Router Portal</span>
           </div>
-          <div class="sitelist-empty-desc">您尚未將任何裝置加入 ASUS Site Manager。<br>請選擇以下任一方式加入裝置，開始管理您的網路。</div>
+          <div class="sitelist-empty-desc">您尚未將任何裝置加入 ASUS Router Portal。<br>請選擇以下任一方式加入裝置，開始管理您的網路。</div>
         </div>
         <div class="sitelist-empty-divider"></div>
         <div class="sitelist-empty-right">
@@ -3971,12 +3971,12 @@ body {
 <div class="fw-toast" id="fw-toast">✓ Firmware upgrade complete</div>
 <div class="site-toast" id="site-toast"></div>
 
-<!-- Floor Planner desktop app -- rich toast shown after a Local save, offering a shortcut into ASUS Site Manager -->
+<!-- Floor Planner desktop app -- rich toast shown after a Local save, offering a shortcut into ASUS Router Portal -->
 <div class="fpapp-save-toast" id="fpapp-save-toast">
   <button class="fpapp-toast-close" onclick="fpApp2CloseToast(this)" title="Close">&times;</button>
   <div class="fpapp-save-toast-title">Floor Planner 已儲存至本機</div>
-  <div class="fpapp-save-toast-desc" id="fpapp-save-toast-desc">使用 ASUS Site Manager 雲端儲存，可隨時存取並同步管理您的專案。</div>
-  <button class="fpapp-save-toast-btn" id="fpapp-save-toast-btn" onclick="fpAppToastGoSiteManager()">由 ASUS Site Manager 管理</button>
+  <div class="fpapp-save-toast-desc" id="fpapp-save-toast-desc">使用 ASUS Router Portal 雲端儲存，可隨時存取並同步管理您的專案。</div>
+  <button class="fpapp-save-toast-btn" id="fpapp-save-toast-btn" onclick="fpAppToastGoSiteManager()">由 ASUS Router Portal 管理</button>
 </div>
 
 <!-- 4_011 -- toast after a cloud save -->
@@ -4234,7 +4234,7 @@ body {
         </div>
         <div class="outlook-list">
           <div class="outlook-list-item active">
-            <div class="outlook-list-item-top"><span class="outlook-list-sender">ASUS Site Manager</span><span class="outlook-list-time">Just now</span></div>
+            <div class="outlook-list-item-top"><span class="outlook-list-sender">ASUS Router Portal</span><span class="outlook-list-time">Just now</span></div>
             <div class="outlook-list-subject">Verify Router Credential Reset</div>
             <div class="outlook-list-snippet">A request was received to reset the administrator credentials...</div>
           </div>
@@ -4254,7 +4254,7 @@ body {
           <div class="outlook-reading-meta">
             <div class="outlook-reading-avatar">A</div>
             <div>
-              <div class="outlook-reading-from"><b>ASUS Site Manager</b> &lt;no-reply@asus.com&gt;</div>
+              <div class="outlook-reading-from"><b>ASUS Router Portal</b> &lt;no-reply@asus.com&gt;</div>
               <div class="outlook-reading-to">To: asus1234@gmail.com</div>
             </div>
           </div>
@@ -4278,7 +4278,7 @@ body {
     <div class="pin-flow-decision" id="router-reset-login-overlay">
       <button class="pin-flow-decision-close" onclick="closeRouterResetLoginDecision()">&times;</button>
       <span class="pin-flow-decision-tag">DEMO 流程判斷</span>
-      <div class="pin-flow-decision-title">是否已登入 ASUS Site Manager</div>
+      <div class="pin-flow-decision-title">是否已登入 ASUS Router Portal</div>
       <div class="pin-flow-decision-options">
         <button class="pin-flow-decision-option" onclick="resolveRouterResetLogin(true)">Yes</button>
         <button class="pin-flow-decision-option" onclick="resolveRouterResetLogin(false)">No</button>
@@ -4292,7 +4292,7 @@ body {
          sign-in via the Login=No branch (see doSignin()/doThirdPartySignin()). -->
     <div class="router-reset-create-page" id="page-router-reset-create">
       <div class="router-reset-create-card">
-        <div class="router-reset-create-brand"><span class="router-reset-create-asus">ASUS</span> Site Manager</div>
+        <div class="router-reset-create-brand"><span class="router-reset-create-asus">ASUS</span> Router Portal</div>
         <div class="router-reset-create-title">Create New Router Credentials</div>
         <div class="router-reset-create-desc">Your identity has been verified. Set a new administrator username and password for <b id="router-reset-create-device-name">GT-AXE16000_Main</b> to finish resetting access to this router.</div>
         <div class="signin-field">
@@ -4421,10 +4421,10 @@ function resetCurrentDemoFlow() {
 //
 //   3_005  產生 PIN Code 頁（選擇有效時間）
 //   3_010  Pin Code 路由器頁（已產生 PIN Code）
-//   3_020  Site Manager 歡迎頁
+//   3_020  ASUS Router Portal 歡迎頁
 //   3_030  註冊頁「馬上加入」
 //
-//   4_010  Floor Planner Desktop App（獨立桌面應用，非 ASUS Site Manager）
+//   4_010  Floor Planner Desktop App（獨立桌面應用，非 ASUS Router Portal）
 //   4_011  同 4_010，Save 選單改英文 + 右上角 Sign in 按鈕
 //
 //   5_xxx  5_TOTP：標準 TOTP 雙因驗證（開啟／重設密碼／拿不到驗證碼，見 tp 模組）
@@ -4835,7 +4835,7 @@ function choosePinCodeExpiry(isExpired) {
         document.getElementById('pin-binding-loading-overlay').classList.remove('show');
         hidePinCodeWelcomePage();
         openIndexSiteList(false);
-        showToast('ZenWiFi BT8 已成功加入 ASUS Site Manager');
+        showToast('ZenWiFi BT8 已成功加入 ASUS Router Portal');
       }, 1400);
     }
   }, 200);
@@ -4904,10 +4904,10 @@ registerPage('3_005', '產生 PIN Code 頁', 'pincode', null, 'pincode:generate'
   '產生 PIN Code 頁：選擇代碼有效時間後產生用於綁定裝置的 PIN Code');
 registerPage('3_010', 'Pin Code 路由器頁', 'pincode', function () { showPinCodeGeneratedView(); }, 'pincode:router',
   'Pin Code 路由器頁：路由器本機管理介面，已產生 PIN Code，顯示綁定用代碼與倒數計時');
-registerPage('3_020', 'Site Manager 歡迎頁', 'pincode', function () {
+registerPage('3_020', 'ASUS Router Portal 歡迎頁', 'pincode', function () {
   hidePinCodePage();
   showPinCodeWelcomePage();
-}, 'pincode:welcome', 'Site Manager 歡迎頁：綁定流程中的「連接中」過場畫面');
+}, 'pincode:welcome', 'ASUS Router Portal 歡迎頁：綁定流程中的「連接中」過場畫面');
 registerPage('3_030', '註冊頁「馬上加入」', 'pincode', function () {
   hidePinCodePage();
   startPinCodeSignupFlow();
@@ -4971,7 +4971,7 @@ registerPage('2_090', 'Floor Planner 平面圖詳情', 'main', function () {
 }, 'page:floorplanner-detail', 'Floor Planner 平面圖詳情：查看平面圖與 WiFi 涵蓋範圍');
 
 // ── Floor Planner Desktop App (a separate application, flow 4) ─────────────────
-// Its Save button can hand the open file off into ASUS Site Manager's own
+// Its Save button can hand the open file off into ASUS Router Portal's own
 // Floor Planner section (2_080/2_090) -- see fpAppChooseSaveTarget() onward.
 // Reuses the shared #page-pincode-welcome (3_020) as the "jumping into Site
 // Manager" transition and #page-login's Sign in view (1_012) when not yet
@@ -4999,7 +4999,7 @@ function fpAppChooseSaveTarget(useSiteManager) {
   const v2 = fpAppIsV2();
   recordDemoDecision(0, {
     label: '儲存方式',
-    options: [{ label: v2 ? 'Local management' : 'Local', value: false }, { label: v2 ? 'Cloud management' : '由 ASUS Site Manager 管理', value: true }],
+    options: [{ label: v2 ? 'Local management' : 'Local', value: false }, { label: v2 ? 'Cloud management' : '由 ASUS Router Portal 管理', value: true }],
     value: useSiteManager,
     resolve: fpAppChooseSaveTarget
   });
@@ -5129,8 +5129,8 @@ function showFpAppSaveToast() {
   const plain = fpAppIsV2();
   document.getElementById('fpapp-save-toast-desc').textContent = plain
     ? '使用雲端儲存，可隨時存取並同步管理您的專案。'
-    : '使用 ASUS Site Manager 雲端儲存，可隨時存取並同步管理您的專案。';
-  document.getElementById('fpapp-save-toast-btn').textContent = plain ? 'Cloud management' : '由 ASUS Site Manager 管理';
+    : '使用 ASUS Router Portal 雲端儲存，可隨時存取並同步管理您的專案。';
+  document.getElementById('fpapp-save-toast-btn').textContent = plain ? 'Cloud management' : '由 ASUS Router Portal 管理';
   toast.classList.toggle('fpapp-toast-closable', plain);
   toast.classList.add('show');
   if (fpAppSaveToastTimer) clearTimeout(fpAppSaveToastTimer);
@@ -5229,7 +5229,7 @@ registerFlow('floorplannerapp', '4_FLOOR_PLANNER_APP',
   }
 );
 registerPage('4_010', 'Floor Planner Desktop App', 'floorplannerapp', null, 'floorplannerapp:main',
-  'Floor Planner Desktop App：獨立的桌面應用程式，Save 可選擇交給 ASUS Site Manager 管理');
+  'Floor Planner Desktop App：獨立的桌面應用程式，Save 可選擇交給 ASUS Router Portal 管理');
 registerPage('4_011', 'Floor Planner Desktop App（Sign in 版）', 'floorplannerapp', function () {
   document.getElementById('page-floorplannerapp').classList.add('fpapp-v2');
   markCurrentPage('floorplannerapp:v2');
@@ -6436,7 +6436,7 @@ function closeThirdPartyMigrationPopup() {
 }
 function selectThirdPartyMigrationProvider(provider) {
   closeThirdPartyMigrationPopup();
-  doThirdPartySignin(provider, '您的裝置已成功加入 ASUS Site Manager');
+  doThirdPartySignin(provider, '您的裝置已成功加入 ASUS Router Portal');
 }
 
 function goRegister() {
@@ -8532,8 +8532,8 @@ const TP_SCREENS = {
       <div class="tfa-p">請到 <b>${tpEsc(tp.mail.draft)}</b> 點驗證連結，完成後這裡會自動繼續。</div>
       <div class="tp-mailmock">
         <div class="tp-mm-tag">（示範）信箱收到的信</div>
-        <div class="tp-mm-subj">[ASUS Site Manager] Please verify your email address</div>
-        <div class="tp-mm-body">This is a verification mail from ASUS Site Manager. Please click the following link to verify your email address:</div>
+        <div class="tp-mm-subj">[ASUS Router Portal] Please verify your email address</div>
+        <div class="tp-mm-body">This is a verification mail from ASUS Router Portal. Please click the following link to verify your email address:</div>
         <button class="tp-mm-link" onclick="tpMailClick()">驗證信箱（Verify Email）</button>
         <div class="tp-mm-body small">Please verify your email before it expires. This is a system message, please do not reply directly.</div>
       </div>`,
@@ -9601,7 +9601,7 @@ function tpRenderControls() {
         <li>開啟雙因：帳號安全 → 開啟 → 重新登入 → 信箱 6 碼 → QR → 驗證器 6 碼。Router App 與 Portal 同一套流程。</li>
         <li>重設密碼：先開啟雙因；重新登入 → 連線（remote login）→ 新密碼 + 6 碼 → 雲端核准才寫入。</li>
         <li>拿不到驗證碼：任何要輸入 6 碼的畫面都有入口；信箱 6 碼重新開啟，不設等待期。</li>
-        <li>Portal 起點：直接用 Site Manager，尚未開啟雙因時，進入先跳「開啟雙因驗證」對話框（立即設定／稍後再說），之後可從右上角 Account → 雙因驗證進入；5_TOTP 畫面以對話框浮在上面，只有掃 QR／讀 6 碼時右邊才出現手機（驗證器）；Router App 起點用「切到驗證器 App」。</li>
+        <li>Portal 起點：直接用 ASUS Router Portal，尚未開啟雙因時，進入先跳「開啟雙因驗證」對話框（立即設定／稍後再說），之後可從右上角 Account → 雙因驗證進入；5_TOTP 畫面以對話框浮在上面，只有掃 QR／讀 6 碼時右邊才出現手機（驗證器）；Router App 起點用「切到驗證器 App」。</li>
         <li>驗證器 6 碼是示範演算法，只示範規則（30 秒一組、前後各 1 格、用過不再接受）。</li>
       </ol>
       <div class="tfa-c-label" style="margin-top:8px;">待確認的產品決策（spec 標註）</div>
