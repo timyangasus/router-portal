@@ -8802,9 +8802,9 @@ function tpMailSend() {
     ['已被使用', () => { const x = document.getElementById('tp-eb-err'); if (x) x.textContent = '此信箱已被其他帳號使用，請改用其他信箱。'; }],
   ]);
 }
-function tpMailResend() {   // 重新寄送：跟第一次寄出一樣，Portal 對話框關掉，跳出信箱示範視窗（新信在信箱裡）
-  tpPortalClose(); tpSyncAccountLink();
-  tpLater(tpMailWinOpen, 350);
+function tpMailResend() {   // 重新寄送：Portal 對話框關掉、回到 Account 面板（橘色「等待驗證」還在），並跳出「已重新寄送」提示；不再開信箱示範視窗
+  tpPortalClose(); tpSyncAccountLink(); openAccountPanel();
+  showToast('已重新寄送驗證信至 ' + (tp.mailPending ? tp.mailPending.draft : ''));
 }
 // 「已寄出驗證信」按 OK：Portal 對話框先關掉（不會停在那邊等），記下「等待驗證」；示範再跳出使用者的信箱視窗
 function tpMailSentOk() {
