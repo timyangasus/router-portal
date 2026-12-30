@@ -9230,7 +9230,7 @@ const TP_FORK_LONG = {
   D1:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   E3:'在「管理驗證器」點「拿不到驗證碼？」就進到這裡。選「重新開啟」：驗證信箱後換發新驗證器。',
   F2:'信箱驗證碼輸入錯誤：6 碼下面顯示錯誤，可一直重輸，不計次、不鎖定、驗證碼也不會因為打錯而作廢（10 分鐘內有效）。後端仍有次數限流，只是畫面不顯示。',
-  C4:'帳號還沒開啟雙因驗證，就從 Site List 右側面板 Settings 點「重設路由器管理員密碼」，會被擋在這裡。',
+  C4:'帳號還沒開啟雙因驗證，就從 Site List 右側面板 Settings 點「重設路由器管理員密碼」，會被擋在「尚未開啟雙因驗證」。之後自動照畫面走完開啟雙因：重新登入 → 信箱驗證碼 → 加入驗證器 → 輸入驗證器驗證碼 → 雙因驗證已開啟。開啟後要重設密碼，請看 p5。',
   D5:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   D7:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
   D4:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
@@ -9343,7 +9343,16 @@ function tpPlaySteps(key) {
     G2: [...acctPre, { cap:'點「信箱尚未認證」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn('eb-input') }],
     B4: [...pre],   // Account → 雙因驗證（已開啟）→ 管理驗證器
     C2: app ? [] : portalRs(tpOn('rs-reauth')),   // Site List 點路由器 → Settings → 點「重設路由器管理員密碼」，停在重新登入頁
-    C4: app ? [...preR] : portalRs(tpOn('rs-need-2fa')),
+    C4: app ? [...preR] : [...portalRs(tpOn('rs-need-2fa')),
+         // 被擋下後，照畫面走完開啟雙因：重新登入 → 信箱驗證碼 → 加入驗證器 → 輸入驗證器驗證碼 → 已開啟
+         { cap:'被擋下，點「開啟雙因驗證」', tap:'t:開啟雙因驗證', pre:1500, until:tpOn('en-reauth') },
+         ...reauth('em-code'),
+         { cap:'信箱收到驗證碼，自動填入', pre:300, until:() => { const e = document.getElementById('tp-code-input'); return e && e.value.length === 6; } },
+         { cap:'點「驗證」', tap:'t:驗證', until:tpOn('qr') },
+         { cap:'DEMO 判斷：手機上有驗證器 App（手機自動掃 QR、加入 ASUS）', tap:'c:[onclick*="tpChooseAuthApp(true)"]', pre:1500, until:() => !!tp.pendingAdded },
+         { cap:'點「下一步，輸入驗證碼」', tap:'t:下一步，輸入驗證碼', until:tpOn('totp-confirm') },
+         { cap:'輸入驗證器驗證碼', code:'right', pre:900, until:() => true },
+         { cap:'點「確認並開啟」', tap:'t:確認並開啟', until:tpOn('done'), post:300 }],
     D5: [...preR, ...reset('wrong')],
     D6: [...preR, ...reset('wrong')],
     D7: [...preR, ...reset('right')],
@@ -9386,7 +9395,7 @@ async function tpPlayRun(key, tok) {
       tpGhostTap(); el.click();
     }
     if (st.code) {
-      const code = st.code === 'wrong' ? '000000' : tpCurrent(tp.secret);
+      const code = st.code === 'wrong' ? '000000' : tpCurrent(tp.secret || tp.pending);
       for (let k = 1; k <= 6; k++) { if (!await tpPlayWait(250, tok)) return; tpFillCode(code.slice(0, k)); }
     }
     if (st.until) {
