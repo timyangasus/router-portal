@@ -8338,9 +8338,7 @@ const TP_SCREENS = {
     return tpPage({ onLeft: tp.screenFrom ? `tpGo('${tp.screenFrom}')` : "tpGo('sec-home')", body:`
       ${tpHero('key', 'amber')}
       <div class="tfa-h">拿不到驗證碼？</div>
-      <div class="tfa-p">用帳號信箱的驗證碼重新開啟，不用恢復原廠。</div>
-      ${opt('phone', '重新開啟（換發新密鑰）', '驗證信箱後掃新的 QR 碼', "tpStartRecover('reissue')")}
-      ${opt('warn', '關閉雙因驗證', '驗證信箱後直接關閉', "tpStartRecover('disable')")}`,
+      ${opt('phone', '重新開啟（換發新密鑰）', '驗證信箱後掃新的 QR 碼', "tpStartRecover('reissue')")}`,
       footer: tpBtn('返回', tp.screenFrom ? `tpGo('${tp.screenFrom}')` : "tpGo('sec-home')", 'text') });
   },
   'rc-reauth'() { return tpReauth('重新登入帳號', '為了安全，請再輸入一次密碼。', "tpGo('rc-choose')"); },
@@ -9250,9 +9248,7 @@ const TP_PRESETS = [
   ['D7', '雲端逾時（不寫入）（Portal）', 'portal', { tfaOn:true, result:'timeout' }, null, 'Portal：Site List 點路由器 → 右側面板 Settings → 重設路由器管理員密碼 → 輸入 6 碼'],
   ['D4', '雲端逾時（不寫入）', 'app', { tfaOn:true, result:'timeout' }, null, TP_PATH_APP + ' → 重設路由器管理員密碼 → 輸入 6 碼'],
   ['E', '拿不到驗證碼→重新開啟', 'app', { tfaOn:true }, null, TP_PATH_APP + ' → 管理驗證器 → 拿不到驗證碼？'],
-  ['E2', '拿不到驗證碼→關閉', 'app', { tfaOn:true }, null, TP_PATH_APP + ' → 管理驗證器 → 拿不到驗證碼？ → 關閉雙因驗證'],
   ['E3', '拿不到驗證碼→重新開啟（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 雙因驗證 → 管理驗證器 → 拿不到驗證碼？'],
-  ['E4', '拿不到驗證碼→關閉（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 雙因驗證 → 管理驗證器 → 拿不到驗證碼？ → 關閉雙因驗證'],
   ['F2', '信箱驗證碼錯誤（Portal）', 'portal', {}, () => { tp.demoWrongCode = true; }, 'Portal：右上角 Account → 雙因驗證 → 開啟雙因驗證 → 輸入信箱 6 碼（會故意打錯）'],
   ['F', '信箱驗證碼錯誤', 'app', {}, () => { tp.demoWrongCode = true; }, TP_PATH_APP + ' → 開啟雙因驗證 → 輸入信箱 6 碼（會故意打錯）'],
 ];
@@ -9276,8 +9272,8 @@ function tpApplyPreset(i) {
 const TP_FORK_SHORT = {
   C3:'分岔：沒開雙因就點重設', D1:'分岔：驗證器 6 碼打錯',
   C4:'分岔：沒開雙因就點重設', D5:'分岔：驗證器 6 碼打錯', D7:'分岔：雲端沒有回應',
-  E3:'分岔：點「拿不到驗證碼？」', E4:'分岔：同 E3，選「關閉」', F2:'分岔：信箱驗證碼打錯',
-  D4:'分岔：雲端沒有回應', E:'分岔：點「拿不到驗證碼？」', E2:'分岔：同 E，選「關閉」', F:'分岔：信箱驗證碼打錯',
+  E3:'分岔：點「拿不到驗證碼？」', F2:'分岔：信箱驗證碼打錯',
+  D4:'分岔：雲端沒有回應', E:'分岔：點「拿不到驗證碼？」', F:'分岔：信箱驗證碼打錯',
 };
 const TP_FORK_LONG = {
   G:'已從右上角 Account 點進「更改綁定信箱」，停在填信箱的視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。（雙因已開啟時會先要求重新登入）',
@@ -9287,14 +9283,12 @@ const TP_FORK_LONG = {
   C3:'帳號還沒開啟雙因驗證，就在「雙因驗證」頁點「重設路由器管理員密碼」，會被擋在這裡。',
   D1:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   E3:'在「管理驗證器」點「拿不到驗證碼？」就進到這裡。選「重新開啟」：驗證信箱後換發新驗證器。',
-  E4:'同 E3，在這裡改選「關閉雙因驗證」：驗證信箱後直接關閉。',
   F2:'信箱驗證碼輸入錯誤：6 碼下面顯示錯誤，可一直重輸，不計次、不鎖定、驗證碼也不會因為打錯而作廢（10 分鐘內有效）。後端仍有次數限流，只是畫面不顯示。',
   C4:'帳號還沒開啟雙因驗證，就從 Site List 右側面板 Settings 點「重設路由器管理員密碼」，會被擋在這裡。',
   D5:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   D7:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
   D4:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
   E:'在「管理驗證器」點「拿不到驗證碼？」就進到這裡。選「重新開啟」：驗證信箱後換發新驗證器。',
-  E2:'同 E，在這裡改選「關閉雙因驗證」：驗證信箱後直接關閉。',
   F:'信箱驗證碼輸入錯誤：6 碼下面顯示錯誤，可一直重輸，不計次、不鎖定、驗證碼也不會因為打錯而作廢（10 分鐘內有效）。後端仍有次數限流，只是畫面不顯示。',
 };
 let tpPlay = null, tpPlayTok = 0;
@@ -9414,12 +9408,11 @@ function tpPlaySteps(key) {
          { cap:'信箱收到驗證碼，自動填入（最後一碼故意打錯）', pre:300, until:() => { const e = document.getElementById('tp-code-input'); return e && e.value.length === 6; } },
          { cap:'點「驗證」', tap:'t:驗證', until:() => tp.codeErr, post:300 }],
   };
-  plays.E2 = plays.E; plays.E4 = plays.E3;
   return plays[key];
 }
 const TP_FORK_TARGET = {
-  C3:'.tfa-h', D1:'.tfa-h', D2:'.tfa-h', D4:'.tfa-h', C4:'.tfa-h', D5:'.tfa-h', D6:'.tfa-h', D7:'.tfa-h',
-  E:() => document.querySelectorAll('#tfa-content .tfa-option')[0], E2:() => document.querySelectorAll('#tfa-content .tfa-option')[1],
+  C3:'.tfa-h', D1:'.tfa-h', D4:'.tfa-h', C4:'.tfa-h', D5:'.tfa-h', D7:'.tfa-h',
+  E:() => document.querySelectorAll('#tfa-content .tfa-option')[0],
   F:'#tp-code-err',
 };
 function tpPlayStart(key) {
@@ -9574,7 +9567,7 @@ const TP_PAGES = [
   ['5_043', 'denied-invalid', '被拒絕：驗證未通過（invalid）', () => tpJump({ tfaOn:true }, 'app', () => { tp.deny = 'invalid'; tpGo('rs-denied'); })],
   ['5_044', 'denied-timeout', '被拒絕：雲端逾時，新密碼不寫入', () => tpJump({ tfaOn:true }, 'app', () => { tp.deny = 'timeout'; tpGo('rs-denied'); })],
   ['5_058', 'reauth-provider', '社群重新登入：Router App 重新登入 Apple（取代輸入密碼）', () => tpJump({ provider:'apple', hasEmail:false }, 'app', () => { tp.flow = 'enable'; tp.screen = 'en-reauth'; tpSocialReauth('en-reauth', () => tpGo('em-input')); })],
-  ['5_050', 'rc-choose', '拿不到驗證碼：重新開啟或關閉（不用恢復原廠、不用等待）', () => tpJump({ tfaOn:true }, 'app', () => tpGo('rc-choose'))],
+  ['5_050', 'rc-choose', '拿不到驗證碼：重新開啟（換發新密鑰）', () => tpJump({ tfaOn:true }, 'app', () => tpGo('rc-choose'))],
   ['5_051', 'rc-reauth', '拿不到驗證碼：當下重新登入', () => tpJump({ tfaOn:true }, 'app', () => tpStartRecover('reissue'))],
   ['5_053', 'rc-em-code', '拿不到驗證碼：輸入信箱 6 碼', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'recover'; tp.action = 'reissue'; tpSendCode('recover'); })],
   ['5_054', 'rc-qr', '拿不到驗證碼：加入新的驗證器', tpToQr(true)],
