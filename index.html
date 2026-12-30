@@ -9180,7 +9180,7 @@ function tpApplyPreset(i) {
   tpCond = Object.assign({}, TP_COND_DEFAULT, cond);
   tpStart(origin);
   if (after) after();
-  if (!['G', 'G2', 'G3'].includes(key)) tpPortalPromptLater();   // G／G2 是從 Account 直接示範「更改綁定信箱／帳號尚未認證」，不先跳開雙因提示
+  if (!['G', 'G2', 'G3', 'C4'].includes(key)) tpPortalPromptLater();   // G 系列從 Account 直接示範、C4 直接示範「沒開雙因就點重設密碼」：都不先跳開雙因提示（預設雙因未開啟）
   tpPlayStart(key);
 }
 // ── 異常情境：從首頁自動跑到分岔點停下來 ──────────────────────────────────────
