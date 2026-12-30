@@ -8357,8 +8357,8 @@ const TP_SCREENS = {
     const acc = tp.mail.purpose === 'account';
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body:`
       ${tpHero('mail', 'blue')}
-      <div class="tfa-h">${acc ? '更改綁定信箱' : '完成信箱綁定'}</div>
-      <div class="tfa-p">${acc ? `目前綁定：<b>${tpEsc(tp.mail.old)}</b>。請輸入新的電子郵件，我們將寄發驗證信件。` : '為了完成帳號設定，請先驗證您的電子郵件。我們會寄送驗證信給您。'}</div>
+      <div class="tfa-h">${acc ? '輸入新的電子郵件' : '綁定電子郵件'}</div>
+      <div class="tfa-p">${acc ? `目前綁定：<b>${tpEsc(tp.mail.old)}</b>。我們會寄送驗證信到新的信箱，驗證完成後才會更換。` : '您的帳號尚未認證。請輸入要綁定的電子郵件，我們會寄送驗證信給您，點擊信中的連結即可完成認證。'}</div>
       <div class="tfa-field-label">Email</div>
       <input class="tfa-field" id="tp-eb-email" type="email" autocomplete="off" oninput="this.dataset.touched=1">
       <div class="tfa-err" id="tp-eb-err"></div>`,
@@ -9026,7 +9026,7 @@ function tpDecPick(i) { const f = tpDecFns[i]; tpAuthDecisionClose(); if (f) f()
 // ── 信箱連結驗證（Figma「修改綁定信箱」流程）：填信箱 → 寄驗證信 → 點信裡連結 → 雲端判斷 ──
 const TP_BAD_EMAIL = '001234.a8f3k2d9c1b04e7.1122';   // Apple 隱藏信箱／社群帶來的亂碼
 function tpAcctEmail() { return tpCond.emailBad ? TP_BAD_EMAIL : (tp && tp.email) || (tpCond.hasEmail ? TP_EMAIL : '尚未綁定 Email'); }
-function tpMailTitle() { return tp.mail.purpose === 'account' ? '更改綁定信箱' : '完成信箱綁定'; }
+function tpMailTitle() { return tp.mail.purpose === 'account' ? '更改綁定信箱' : '驗證您的帳號'; }   // 帳號尚未認證 → 點進來，標題接「驗證您的帳號」
 function tpMailStart(purpose) {   // purpose：'bind'＝帳號尚未認證（還沒綁信箱）；'account'＝已綁定，Account 面板「更改綁定信箱」
   tp.mail = { purpose, draft:'', res:'ok', old: tpAcctEmail() };
   tpGo(purpose === 'account' && tpCond.tfaOn ? 'eb-reauth' : 'eb-input');   // 雙因已開啟：改信箱前要先重新登入
@@ -9232,7 +9232,7 @@ const TP_PRESETS = [
   ['C', '重設密碼（Router App 區網）', 'app', { tfaOn:true }, () => tpGo('app-account'), '從 5_007（Account Management）開始 → 重設路由器管理員密碼'],
   ['C2', '重設密碼（Portal 經雲端）', 'portal', { tfaOn:true }, null, 'Portal：Site List 點路由器 → 右側面板 Settings → 重設路由器管理員密碼'],
   ['G', '更改綁定信箱（Portal）', 'portal', {}, null, 'Portal：右上角 Account → 更改綁定信箱 → 填信箱 → 已寄出驗證信（OK 後 Portal 先關掉，Account 面板顯示「等待驗證」）→ 到信箱點連結 → 回 Portal 自動驗證（雙因已開啟時要先重新登入）→ 成功後（雙因還沒開時）可選「前往開啟雙因驗證」'],
-  ['G2', '帳號尚未認證 → 綁定信箱（Portal）', 'portal', { emailBad:true }, null, 'Portal：右上角 Account 顯示 ID＋橘色「帳號尚未認證」→ 點進去 → 完成信箱綁定（填信箱 → 已寄出驗證信 → Account 面板顯示「等待驗證」→ 到信箱點連結，回 Portal 自動驗證）→ 成功後可選「前往開啟雙因驗證」，也可選「完成，先不開啟」回到 Account'],
+  ['G2', '帳號尚未認證 → 綁定信箱（Portal）', 'portal', { emailBad:true }, null, 'Portal：右上角 Account 顯示 ID＋橘色「帳號尚未認證」→ 點進去 →「驗證您的帳號」綁定電子郵件（填信箱 → 已寄出驗證信 → Account 面板顯示「等待驗證」→ 到信箱點連結，回 Portal 自動驗證）→ 成功後可選「前往開啟雙因驗證」，也可選「完成，先不開啟」回到 Account'],
   ['C3', '重設密碼，但未開啟雙因', 'app', {}, null, TP_PATH_APP + ' → 重設路由器管理員密碼'],
   ['D1', '6 碼錯誤（code_invalid）', 'app', { tfaOn:true, result:'code_invalid' }, null, TP_PATH_APP + ' → 重設路由器管理員密碼 → 輸入 6 碼'],
   ['D2', '被鎖定（locked）', 'app', { tfaOn:true, result:'locked' }, null, TP_PATH_APP + ' → 重設路由器管理員密碼 → 輸入 6 碼'],
@@ -9273,7 +9273,7 @@ const TP_FORK_SHORT = {
 };
 const TP_FORK_LONG = {
   G:'已從右上角 Account 點進「更改綁定信箱」，停在填信箱的視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。（雙因已開啟時會先要求重新登入）',
-  G2:'已從右上角 Account 點進橘色「帳號尚未認證」，停在「完成信箱綁定」視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。',
+  G2:'已從右上角 Account 點進橘色「帳號尚未認證」，停在「驗證您的帳號」視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。',
   B4:'已從右上角 Account 點進「雙因驗證」（顯示已開啟），停在「管理驗證器」：已經開啟就不再要求開啟，要換手機或換驗證器請點「換發驗證器」。',
   C2:'已從 Site List 右側面板 Settings 點進「重設路由器管理員密碼」，停在「重新登入帳號」。之後輸入密碼、設新密碼、輸入 6 碼，可自己往下操作。',
   C3:'帳號還沒開啟雙因驗證，就在「雙因驗證」頁點「重設路由器管理員密碼」，會被擋在這裡。',
@@ -9578,7 +9578,7 @@ const TP_PAGES = [
   ['5_074', 'portal-prompt', 'Portal：進入時先問要不要開啟雙因驗證（立即設定／稍後再說）', () => tpJump({}, 'portal', () => tpGo('portal-prompt'))],
   ['5_071', 'qr@p', 'Portal：加入驗證器（相機掃 QR 碼，掃不到才展開金鑰；掃描時手機才從右邊出現，選「有驗證器」會自動演示掃描、開啟驗證器、帶入 6 碼）', () => tpJump({ tfaOn:false }, 'portal', () => { tp.flow = 'enable'; tp.action = 'reissue'; tp.email = TP_EMAIL; tpGenPending(); tpGo('qr'); })],
   ['5_076', 'eb-reauth', 'Portal：更改綁定信箱前重新登入（雙因已開啟才需要）', () => tpJump({ tfaOn:true }, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-reauth'); })],
-  ['5_077', 'eb-input-bind', 'Portal：Account 點「帳號尚未認證」→ 完成信箱綁定，填信箱（Figma「Complete Email Binding」）', () => tpJump({ emailBad:true }, 'portal', () => { tp.mail = { purpose:'bind', draft:'', res:'ok', old:TP_BAD_EMAIL }; tpGo('eb-input'); })],
+  ['5_077', 'eb-input-bind', 'Portal：Account 點「帳號尚未認證」→「驗證您的帳號」綁定電子郵件，填信箱（Figma「Verify your Account」）', () => tpJump({ emailBad:true }, 'portal', () => { tp.mail = { purpose:'bind', draft:'', res:'ok', old:TP_BAD_EMAIL }; tpGo('eb-input'); })],
   ['5_086', 'en-bind-first', 'Portal：帳號尚未綁定信箱就按開啟雙因驗證 → 先擋下來，請先完成信箱綁定（綁定與雙因是兩件事）', () => tpJump({ emailBad:true }, 'portal', () => tpGo('en-bind-first'))],
   ['5_078', 'eb-input-acc', 'Portal：Account「更改綁定信箱」填新信箱', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'', res:'ok', old:TP_EMAIL }; tpGo('eb-input'); })],
   ['5_079', 'eb-sent', 'Portal：已寄出驗證信（連結 24 小時內有效）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-sent'); })],
