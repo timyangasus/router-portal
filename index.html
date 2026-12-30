@@ -7776,7 +7776,7 @@ function tpCodeAt(secret, step) {
 }
 function tpCurrent(secret) { return tpCodeAt(secret, tpStep(0)); }
 function tpLeftSec() { return 30 - Math.floor((tpNow() / 1000) % 30); }
-function tpFastForward() { tpSkew += tpLeftSec() * 1000 + 300; tpTick(); tpRenderControls(); tpToast('（示範）驗證器已換下一組 6 碼'); }
+function tpFastForward() { tpSkew += tpLeftSec() * 1000 + 300; tpTick(); tpRenderControls(); tpToast('（示範）驗證器已換下一組驗證碼'); }
 function tpIsUsed(secret) { return tp.used.includes(secret + ':' + tpStep(0)); }
 function tpCheck(secret, code) {
   if (!secret) return { ok:false };
@@ -7850,7 +7850,7 @@ function tpPortalCodeNext() {
   const scr = tp.screen;
   if (!(tpPlay && tpPlay.state === 'run')) tpLater(() => { if (tp.screen === scr) tpFetchCode(); }, 1400);   // 示範：驗證器上的 6 碼自動填入（也可自己輸入）
 }
-function tpPhoneHintHtml() { return '<div class="tfa-banner info" id="tp-phone-hint" style="margin:0 0 10px;">請在手機驗證器中查看 ASUS 的 6 碼。</div>'; }
+function tpPhoneHintHtml() { return '<div class="tfa-banner info" id="tp-phone-hint" style="margin:0 0 10px;">請在手機驗證器中查看 ASUS 的 6 位數驗證碼。</div>'; }
 function tpCodeInput(el) {
   el.value = el.value.replace(/\D/g, '').slice(0, 6);
   const boxes = el.parentElement.querySelectorAll('.tfa-code-boxes div');
@@ -7859,7 +7859,7 @@ function tpCodeInput(el) {
 }
 function tpFillCode(code) {
   const el = document.getElementById('tp-code-input');
-  if (!el) { tpToast('（示範）6 碼是 ' + code); return false; }
+  if (!el) { tpToast('（示範）驗證碼是 ' + code); return false; }
   el.value = code; tpCodeInput(el); return true;
 }
 function tpErr(m) { tp.totpErr = m; const e = document.getElementById('tp-code-err'); if (e) e.textContent = m; const c = document.getElementById('tp-code'); if (c) c.classList.add('err'); }
@@ -7967,7 +7967,7 @@ const TP_SCREENS = {
     const on = tpCond.tfaOn;
     return tpPage({ left:'close', onLeft:'tpExit()', title:'雙因驗證', body:`
       <div class="tfa-h">雙因驗證（TOTP）</div>
-      <div class="tfa-p">用驗證器 App 產生 6 碼，忘記密碼時可重設。</div>
+      <div class="tfa-p">用驗證器 App 產生驗證碼，忘記密碼時可重設。</div>
       ${on ? `<div class="tp-ok-badge">${tpCheckIc(24)}已開啟</div>` : ''}
       <div class="tfa-card"><div class="tfa-card-title">帳號 Email</div><div class="tfa-small">${tp.email ? tpMaskedEmail() : '尚未綁定'}</div></div>`,
       footer: (on ? tpBtn('管理驗證器（換發／關閉）', "tpGo('manage')") : tpBtn('開啟雙因驗證', 'tpStartEnable()'))
@@ -8037,7 +8037,7 @@ const TP_SCREENS = {
       ${tp.keyShow ? `<div class="tp-key" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="flex:1;font-size:14px;">${tpFmtKey(tp.pending)}</span><button class="tfa-forgot" style="margin:0;padding:4px 6px;font-size:13px;" onclick="tpCopyKey()">複製</button></div>` : ''}`}
 `,
       footer: (app ? tpBtn('加入驗證器', 'tpAutoAdd()') : '')
-            + tpBtn(app ? '我已加入，輸入 6 碼' : '下一步，輸入 6 碼', "tpGo('totp-confirm')", app ? 'secondary' : 'primary') });
+            + tpBtn(app ? '我已加入，輸入驗證碼' : '下一步，輸入驗證碼', "tpGo('totp-confirm')", app ? 'secondary' : 'primary') });
   },
   'qr-expired'() {
     return tpPage({ left:'close', onLeft:"tpGo('sec-home')", body:`
@@ -8050,7 +8050,7 @@ const TP_SCREENS = {
   'totp-confirm'() {
     const rc = tp.flow !== 'enable';
     return tpPage({ onLeft:"tpGo('qr')", title: rc ? '換發驗證器' : '開啟雙因驗證', body:`
-      <div class="tfa-h">輸入驗證器上的 6 碼</div>
+      <div class="tfa-h">輸入驗證器驗證碼</div>
       <div class="tfa-p">輸入驗證器上目前的 6 位數。${tp.origin === 'portal' ? '（右邊的手機就是驗證器）' : ''}</div>
       ${tpCodeBox('tp-code', tp.totpErr)}
       <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>`,
@@ -8062,7 +8062,7 @@ const TP_SCREENS = {
       <div class="tp-done">
         ${tpHero('check', 'green')}
         <div class="tfa-h">${rc ? '已換發新的驗證器' : '雙因驗證已開啟'}</div>
-        <div class="tfa-p">${rc ? '舊的驗證器已失效。' : '忘記密碼時，可用驗證器的 6 碼重設。'}</div>
+        <div class="tfa-p">${rc ? '舊的驗證器已失效。' : '忘記密碼時，可用驗證器驗證碼重設。'}</div>
         ${!rc && tp.emailNew ? `<div class="tp-ok-badge" style="justify-content:center;font-size:14px;">${tpCheckIc(20)}Email ${tpMaskedEmail()} 已綁定</div>` : ''}
         ${tpNotifyHtml(rc ? '已換發驗證器' : '雙因驗證已開啟')}
       </div>`,
@@ -8084,7 +8084,7 @@ const TP_SCREENS = {
       <div class="tp-ok-badge">${tpCheckIc(24)}雙因驗證已開啟</div>
       <div class="tfa-p" style="margin:2px 0 10px;">要換手機或驗證器，請用「換發」，舊的會失效。</div>
       ${opt('phone', '換發驗證器', '換新手機或換驗證器', 'tpStartReissue()')}
-      ${opt('warn', '關閉雙因驗證', '關閉後無法用 6 碼重設密碼', "tpStartManage('disable')")}
+      ${opt('warn', '關閉雙因驗證', '關閉後無法用驗證器驗證碼重設密碼', "tpStartManage('disable')")}
       <div style="text-align:center;margin-top:6px;"><button class="tfa-forgot" onclick="tpGo('rc-choose')">拿不到驗證碼？</button></div>`,
       footer: tpBtn('返回', "tpGo('sec-home')", 'text') });
   },
@@ -8102,10 +8102,10 @@ const TP_SCREENS = {
   'mg-code'() {
     const dis = tp.action === 'disable';
     return tpPage({ onLeft: tp.mgSkipped ? `tpGo('${tp.mgBack}')` : "tpGo('mg-verify')", title: dis ? '關閉雙因驗證' : '換發驗證器', body:`
-      <div class="tfa-h">輸入驗證器 6 碼</div>
+      <div class="tfa-h">輸入驗證器驗證碼</div>
       <div class="tfa-p">${tp.mgSkipped ? '剛剛已確認過你的身分，10 分鐘內不用再輸入密碼。' : ''}請打開驗證器 App，輸入 ASUS 的 6 位數。</div>
       ${tpPortalStage1() ? '' : `<div class="tp-codecard">
-        <div class="tfa-field-label">驗證器 6 碼</div>
+        <div class="tfa-field-label">驗證器驗證碼</div>
         ${tp.origin === 'portal' ? tpPhoneHintHtml() : ''}
         ${tpCodeBox('tp-code', tp.totpErr)}
         <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>
@@ -8128,7 +8128,7 @@ const TP_SCREENS = {
     return `<div class="tfa-app"><div class="tfa-body" style="padding-top:22px;">
       <div class="tfa-hero tfa-hero-blue" style="margin:0 auto 12px;">${tfaI.key}</div>
       <div class="tfa-h" style="text-align:center;margin-top:0;">開啟雙因驗證</div>
-      <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器的 6 碼重設。</div></div>
+      <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器驗證碼重設。</div></div>
       <div class="tfa-footer">${tpBtn('立即設定', 'tpStartEnable()')}${tpBtn('稍後再說', 'tpPortalLater()', 'text')}</div></div>`;
   },
   // ── 重設路由器管理員密碼 ──
@@ -8136,7 +8136,7 @@ const TP_SCREENS = {
     return tpPage({ onLeft:"tpGo('sec-home')", title:'重設管理員密碼', body:`
       ${tpHero('warn', 'amber')}
       <div class="tfa-h">尚未開啟雙因驗證</div>
-      <div class="tfa-p">開啟後，才能用驗證器的 6 碼重設管理員密碼。</div>`,
+      <div class="tfa-p">開啟後，才能用驗證器驗證碼重設管理員密碼。</div>`,
       footer: tpBtn('開啟雙因驗證', 'tpStartEnable()') + tpBtn('返回', "tpGo('sec-home')", 'text') });
   },
   'rs-intro'() {
@@ -8146,7 +8146,7 @@ const TP_SCREENS = {
       <div class="tfa-p">不需要記得原本的管理員密碼。</div>
       <ul class="tfa-list">
         <li><span class="tfa-num">1</span><span>登入並連線到這台路由器</span></li>
-        <li><span class="tfa-num">2</span><span>輸入新密碼與驗證器 6 碼</span></li>
+        <li><span class="tfa-num">2</span><span>輸入新密碼與驗證器驗證碼</span></li>
         <li><span class="tfa-num">3</span><span>驗證通過後完成重設</span></li>
       </ul>`,
       footer: tpBtn('開始', "tpGo('rs-reauth')") });
@@ -8177,15 +8177,15 @@ const TP_SCREENS = {
   'rs-code'() {
     return tpPage({ onLeft:"tpGo('rs-form')", title:'重設管理員密碼', body:`
       ${tpRouterChip()}
-      <div class="tfa-h">輸入驗證器 6 碼</div>
-      ${tp.origin === 'portal' ? tpPhoneHintHtml() : '<div class="tfa-p">輸入驗證器 App 中 ASUS 的 6 碼。</div>'}
+      <div class="tfa-h">輸入驗證器驗證碼</div>
+      ${tp.origin === 'portal' ? tpPhoneHintHtml() : '<div class="tfa-p">開啟驗證器 App，輸入 ASUS 顯示的 6 位數驗證碼。</div>'}
       ${tpCodeBox('tp-code', tp.totpErr)}
       <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>
       ${tpGetCodeBlock()}`,
       footer: tpBtn('重設密碼', 'tpRsSubmit()') });
   },
   'rs-verify'() {
-    const rows = ['確認請求', '驗證 6 碼', '寫入新密碼'];
+    const rows = ['確認請求', '核對驗證碼', '寫入新密碼'];
     const st = tp.vStep || 0;
     return tpPage({ left:'close', onLeft:"tpToast('處理中，請稍候')", title:'重設管理員密碼', body:`
       ${tpRouterChip()}
@@ -8230,7 +8230,7 @@ const TP_SCREENS = {
   // 雙因已開啟時改信箱：重新登入後，再輸入驗證器 6 碼（信箱是「拿不到驗證碼」時的復原管道，不能只靠密碼就換掉）
   'eb-code'() {
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title:'更改綁定信箱', body:`
-      <div class="tfa-h">輸入驗證器 6 碼</div>
+      <div class="tfa-h">輸入驗證器驗證碼</div>
       ${tpPhoneHintHtml()}
       ${tpCodeBox('tp-code', tp.totpErr)}
       <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>`,
@@ -8364,7 +8364,7 @@ function tpShowSheet() {
     <div class="tp-sheet-grab"></div>
     <div class="tfa-hero tfa-hero-blue" style="margin:6px auto 10px;">${tfaI.key}</div>
     <div class="tfa-h" style="text-align:center;margin-top:0;">開啟雙因驗證</div>
-    <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器的 6 碼重設。</div>
+    <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器驗證碼重設。</div>
     ${tpBtn('立即設定', 'tpSheetClose();tpStartEnable()')}
     ${tpBtn('稍後再說', 'tpSheetClose(true)', 'text')}</div>`;
   sh.classList.add('show');
@@ -8723,7 +8723,7 @@ function tpEbCodeCheck() {   // 6 碼打錯：只顯示錯誤、不鎖定
   const v = tpVal('tp-code-input');
   if (v.length < 6) return tpErr('請輸入 6 位數驗證碼。');
   const r = tpCheck(tp.secret || '', v);
-  if (!r.ok) return tpErr(r.used ? '這組 6 碼已用過，請等驗證器換下一組。' : '6 碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的 6 碼。');
+  if (!r.ok) return tpErr(r.used ? '這組驗證碼已用過，請等驗證器換下一組。' : '驗證碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的驗證碼。');
   tp.used.push(r.key); tp.authAt = Date.now();
   tpGo('eb-input');
 }
@@ -8731,7 +8731,7 @@ function tpMgCheckCode() {
   const v = tpVal('tp-code-input');
   if (v.length < 6) return tpErr('請輸入 6 位數驗證碼。');
   const r = tpCheck(tp.secret, v);
-  if (!r.ok) return tpErr(r.used ? '這組 6 碼已用過，請等驗證器換下一組。' : '6 碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的 6 碼。');
+  if (!r.ok) return tpErr(r.used ? '這組驗證碼已用過，請等驗證器換下一組。' : '驗證碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的驗證碼。');
   const done = () => {
     tp.used.push(r.key);
     if (tp.action === 'disable') return tpDisableDone();
@@ -8760,7 +8760,7 @@ function tpConfirmSubmit() {
   if (v.length < 6) return tpErr('請輸入 6 位數驗證碼。');
   if (!tp.pending) return tpGo('qr-expired');
   const r = tpCheck(tp.pending, v);
-  if (!r.ok) return tpErr(r.used ? '這組 6 碼已用過，請等驗證器換下一組。' : '6 碼不正確或已過期（驗證器每 30 秒換一組）。請確認是新加入的 ASUS，並輸入目前顯示的 6 碼。');
+  if (!r.ok) return tpErr(r.used ? '這組驗證碼已用過，請等驗證器換下一組。' : '驗證碼不正確或已過期（驗證器每 30 秒換一組）。請確認是新加入的 ASUS，並輸入目前顯示的驗證碼。');
   tp.used.push(r.key);
   tp.secret = tp.pending; tp.pending = ''; tp.pendingAdded = false; tp.authAdded = true;
   if (tpQrTimer) { clearInterval(tpQrTimer); tpQrTimer = null; }
@@ -8864,7 +8864,7 @@ function tpRsSubmit() {
     if (tp.screen !== 'rs-code') return;
     const el = document.getElementById('tp-code-input'); if (el) { el.value = ''; tpCodeInput(el); }
     if (btn) { btn.disabled = false; btn.textContent = '重設密碼'; }
-    tpErr('6 碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的 6 碼。');
+    tpErr('驗證碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的驗證碼。');
     markCurrentPage('tp:rs-code-err');
   }, 1200);
 }
@@ -8913,7 +8913,7 @@ function tpAuthHtml(inSheet) {
       <div class="ma-sec">僅使用代碼的帳戶</div>
       <div class="ma-row"><div class="ma-av black">${ghMark}</div><div class="ma-main"><div class="ma-name">GitHub</div><div class="ma-sub">timyangasus</div><div class="ma-code">${fmt(gh)}${ring}</div></div><span class="ma-chev">›</span></div>
       ${rows}
-      ${ents.length ? '<div class="ma-hint">示範：點一下 6 碼，自動填入輸入欄</div>' : ''}
+      ${ents.length ? '<div class="ma-hint">示範：點一下驗證碼，自動填入輸入欄</div>' : ''}
     </div>
     ${needScan ? `<button class="ma-fab" onclick="tpAddAuth()">${qr}</button>` : ''}
     <div class="ma-tabs"><div class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0078d4"><path d="M12 3l9 8h-2.5v9h-4.5v-6h-4v6H5.5v-9H3z"/></svg><span>Authenticator</span></div><div>${idc}<span>已驗證識別碼</span></div></div>
@@ -9119,7 +9119,7 @@ function tpCloseAuth(silent) {
   tp.authOpen = false;
   const s = document.getElementById('tfa-sheet'); if (s) { s.classList.remove('show'); s.innerHTML = ''; }
   const scr = document.getElementById('tfa-screen'); if (scr) scr.classList.remove('dark', 'tp-authopen');
-  if (!silent && tp.screen === 'qr') tpToast('已加入驗證器，請輸入 6 碼');
+  if (!silent && tp.screen === 'qr') tpToast('已加入驗證器，請輸入驗證碼');
 }
 function tpAddAuth(quiet) {
   if (!tp.pending) return;
@@ -9131,7 +9131,7 @@ function tpAuthTap(secret) {
   const code = tpCurrent(secret);
   if (tp.origin === 'app' && tp.authOpen) tpCloseAuth(true);
   if (!tpFillCode(code)) return;
-  tpToast('已填入 6 碼');
+  tpToast('已填入驗證碼');
 }
 function tpTick() {
   if (!tp) return;
@@ -9300,7 +9300,7 @@ function tpPlaySteps(key) {
     ...reauth('rs-connect'),
     { cap:'等它自動連線（約 2 秒）', pre:200, until:tpOn('rs-form') },
     { cap:'新密碼自動輸入後，點「下一步」', tap:'t:下一步', pre:3600, until:tpOn('rs-code') },
-    { cap:'輸入驗證器上的 6 碼' + (code === 'wrong' ? '（故意打錯）' : ''), code, pre:900, until:() => true },
+    { cap:'輸入驗證器驗證碼' + (code === 'wrong' ? '（故意打錯）' : ''), code, pre:900, until:() => true },
     { cap:'點「重設密碼」', tap:'t:重設密碼', until: code === 'wrong' ? () => !!(document.getElementById('tp-code-err') || {}).textContent : tpOn('rs-denied'), post:300 },
   ];
   const plays = {
@@ -9478,7 +9478,7 @@ const TP_PAGES = [
   ['5_091', 'rs-form@p', 'Portal：經雲端 tunnel，設定新密碼（下一步才輸入 6 碼）', () => tpJump({ tfaOn:true }, 'portal', () => tpGo('rs-form'))],
   ['5_036', 'rs-verify', '處理中：路由器問雲端，雲端驗 6 碼', () => tpJump({ tfaOn:true }, 'app', () => { tp.rsCode = '000000'; tp.vStep = 0; tpGo('rs-verify'); })],
   ['5_037', 'rs-done', '管理員密碼已重設，舊登入已清除，核准通知已寄出', () => tpJump({ tfaOn:true }, 'app', () => tpGo('rs-done'))],
-  ['5_040', 'rs-code-err', '輸入驗證器 6 碼：6 碼不正確（錯誤顯示在 6 碼下面，6 格清空，不鎖定、不進下一步）', () => tpJump({ tfaOn:true }, 'app', () => { tp.totpErr = '6 碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的 6 碼。'; tpGo('rs-code'); })],
+  ['5_040', 'rs-code-err', '輸入驗證器 6 碼：6 碼不正確（錯誤顯示在 6 碼下面，6 格清空，不鎖定、不進下一步）', () => tpJump({ tfaOn:true }, 'app', () => { tp.totpErr = '驗證碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的驗證碼。'; tpGo('rs-code'); })],
   ['5_043', 'denied-invalid', '被拒絕：驗證未通過（invalid）', () => tpJump({ tfaOn:true }, 'app', () => { tp.deny = 'invalid'; tpGo('rs-denied'); })],
   ['5_044', 'denied-timeout', '被拒絕：雲端逾時，新密碼不寫入', () => tpJump({ tfaOn:true }, 'app', () => { tp.deny = 'timeout'; tpGo('rs-denied'); })],
   ['5_058', 'reauth-provider', '社群重新登入：Router App 重新登入 Apple（取代輸入密碼）', () => tpJump({ provider:'apple', hasEmail:false }, 'app', () => { tp.flow = 'enable'; tp.screen = 'en-reauth'; tpSocialReauth('en-reauth', () => tpGo('em-input')); })],
