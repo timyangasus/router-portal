@@ -9198,6 +9198,7 @@ const TP_FORK_LONG = {
   G2:'已從右上角 Account 點進橘色「信箱尚未認證」，停在「驗證您的信箱」視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。',
   H:'已從「管理驗證器」點「關閉雙因驗證」，停在第 1 步「確認是你本人」（10 分鐘內剛確認過會略過）。之後確認身分 → 輸入驗證器驗證碼 → 雙因驗證已關閉，並寄出關閉通知信。關閉後無法再用驗證器驗證碼重設密碼。',
   H2:'已從右上角 Account → 雙因驗證 → 管理驗證器 點「關閉雙因驗證」，停在第 1 步「確認是你本人」（10 分鐘內剛確認過會略過）。之後輸入密碼 → 輸入驗證器驗證碼 → 雙因驗證已關閉，並寄出關閉通知信。關閉後無法再用驗證器驗證碼重設密碼。',
+  A3:'已從右上角 Account 點「雙因驗證」，被擋在「請先完成信箱綁定」：信箱還沒認證，不能先開雙因。之後綁定信箱（填信箱、點信裡連結），再前往開啟雙因驗證，可自己往下操作。',
   B4:'已從右上角 Account 點進「雙因驗證」（顯示已開啟），停在「管理驗證器」：已經開啟就不再要求開啟，要換手機或換驗證器請點「換發驗證器」。',
   C2:'已從 Site List 右側面板 Settings 點進「重設路由器管理員密碼」，停在「重新登入帳號」。之後輸入密碼、設新密碼、輸入 6 碼，可自己往下操作。',
   C3:'帳號還沒開啟雙因驗證，就在「雙因驗證」頁點「重設路由器管理員密碼」，會被擋在這裡。',
@@ -9313,6 +9314,7 @@ function tpPlaySteps(key) {
     D4: [...preR, ...reset('right')],
     G:  [...acctPre, { cap:'點「更改綁定信箱」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn(tpCond.tfaOn ? 'eb-reauth' : 'eb-input') }],
     G3: [...acctPre, { cap:'點「更改綁定信箱」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn('eb-reauth') }],
+    A3: [...acctPre, { cap:'點「雙因驗證」', tap:'.tp-account-link', until:tpOn('en-bind-first') }],   // 信箱還沒認證 → 被擋在「請先完成信箱綁定」
     G2: [...acctPre, { cap:'點「信箱尚未認證」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn('eb-input') }],
     B4: [...pre],   // Account → 雙因驗證（已開啟）→ 管理驗證器
     C2: app ? [] : portalRs(tpOn('rs-reauth')),   // Site List 點路由器 → Settings → 點「重設路由器管理員密碼」，停在重新登入頁
