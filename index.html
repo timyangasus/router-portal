@@ -8051,7 +8051,7 @@ const TP_SCREENS = {
     const rc = tp.flow !== 'enable';
     return tpPage({ onLeft:"tpGo('qr')", title: rc ? '換發驗證器' : '開啟雙因驗證', body:`
       <div class="tfa-h">輸入驗證器驗證碼</div>
-      <div class="tfa-p">輸入驗證器上目前的 6 位數。${tp.origin === 'portal' ? '（右邊的手機就是驗證器）' : ''}</div>
+      <div class="tfa-p">輸入驗證器上目前的 6 位數。</div>
       ${tpCodeBox('tp-code', tp.totpErr)}
       <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>`,
       footer: tpBtn(rc ? '確認並換發' : '確認並開啟', 'tpConfirmSubmit()') });
