@@ -8127,9 +8127,8 @@ const TP_SCREENS = {
       ${tpHero('mail', 'amber')}
       <div class="tfa-h">等待信箱驗證</div>
       <div class="tfa-p">已寄出驗證信至 <a class="tp-mail-link" onclick="tpMailWinOpen()">${tpEsc(m.draft)}</a>，請到信箱點擊連結。</div>
-      ${m.purpose === 'account' ? `<div class="tfa-info">驗證完成前，仍使用 <b>${tpEsc(m.old)}</b>。</div>` : ''}
       <div class="tfa-info">連結 24 小時內有效。</div>`,
-      footer: tpBtn('重新寄送驗證信', 'tpMailResend()') + tpBtn('改用其他信箱', "tpGo('eb-input')", 'text') });
+      footer: tpBtn('重新寄送驗證信', 'tpMailResend()') });
   },
   // 使用者點了信裡的連結 → 回到 Portal 自動驗證
   'eb-verify'() {
@@ -8316,7 +8315,6 @@ function tpSyncAccountLink() {
     pd.style.display = pm ? 'block' : 'none';
     pd.innerHTML = pm ? `<div class="ap-h"><i></i>等待驗證</div>
       <div>已寄出驗證信至 <a class="tp-mail-link" onclick="tpMailOpenFromAccount()">${tpEsc(pm.draft)}</a>，請到信箱點連結完成驗證（24 小時內有效）。</div>
-      ${pm.purpose === 'account' ? `<div>驗證完成前，仍使用 <b>${tpEsc(pm.old)}</b>。</div>` : ''}
       <div class="ap-btns"><button id="acc-resend" onclick="tpMailResendAcc()">重新寄送</button></div>` : '';
   }
 }
@@ -9340,7 +9338,7 @@ const TP_PAGES = [
   ['5_086', 'en-bind-first', 'Portal：帳號尚未綁定信箱就按開啟雙因驗證 → 先擋下來，請先完成信箱綁定（綁定與雙因是兩件事）', () => tpJump({ emailBad:true }, 'portal', () => tpGo('en-bind-first'))],
   ['5_078', 'eb-input-acc', 'Portal：Account「更改綁定信箱」填新信箱', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'', res:'ok', old:TP_EMAIL }; tpGo('eb-input'); })],
   ['5_079', 'eb-sent', 'Portal：已寄出驗證信（連結 24 小時內有效）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-sent'); })],
-  ['5_080', 'eb-wait', 'Portal：等待信箱驗證（從 Account 面板「更改綁定信箱／帳號尚未認證」再點進來；點信箱位址可開信箱（示範）、重新寄送、改用其他信箱）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tp.mailPending = { purpose:'account', draft:'ann123@gmail.com', old:TP_EMAIL }; tpSyncAccountLink(); tpGo('eb-wait'); })],
+  ['5_080', 'eb-wait', 'Portal：等待信箱驗證（從 Account 面板「更改綁定信箱／帳號尚未認證」再點進來；點信箱位址可開信箱（示範）、重新寄送）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tp.mailPending = { purpose:'account', draft:'ann123@gmail.com', old:TP_EMAIL }; tpSyncAccountLink(); tpGo('eb-wait'); })],
   ['5_087', 'mail-window', '信箱示範視窗：使用者自己的收件匣，點信裡「驗證信箱」連結才回 Portal 自動驗證', () => tpJump({}, 'portal', () => { tp.mailPending = { purpose:'account', draft:'ann123@gmail.com', old:TP_EMAIL }; tpSyncAccountLink(); tpMailWinOpen(); })],
   ['5_088', 'eb-verify', 'Portal：回到 Portal 自動驗證中（驗證中…，接著出現雲端判斷結果）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-verify'); })],
   ['5_089', 'acct-pending', 'Account 面板：驗證信已寄出、還沒點連結 → 信箱那列下方顯示「等待驗證」（點信箱位址可開信箱［示範］／重新寄送）', () => tpJump({}, 'portal', () => { tp.mailPending = { purpose:'account', draft:'ann123@gmail.com', old:TP_EMAIL }; tpSyncAccountLink(); openAccountPanel(); markCurrentPage('tp:acct-pending'); })],
