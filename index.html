@@ -7661,6 +7661,7 @@ body.tp-portal .account-email { margin-bottom:0; }
 .tp-sheet-grab { width:40px; height:5px; border-radius:3px; background:#d5d8dd; margin:0 auto 8px; }
 /* Router App：drawer、紅點、提示卡片 */
 .tp-dot { position:absolute; top:-1px; right:-1px; width:11px; height:11px; border-radius:50%; background:#e53935; border:2px solid #fff; display:block; }
+.acc-st.hint::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:#e53935; margin-right:6px; vertical-align:1px; }
 .tp-dot-lg { width:15px; height:15px; top:-3px; right:-3px; border:2.5px solid #fff; box-shadow:0 0 0 0 rgba(229,57,53,.55); animation:tp-pulse 1.6s ease-out infinite; z-index:2; }
 @keyframes tp-pulse { 0% { box-shadow:0 0 0 0 rgba(229,57,53,.55); } 70% { box-shadow:0 0 0 9px rgba(229,57,53,0); } 100% { box-shadow:0 0 0 0 rgba(229,57,53,0); } }
 .tp-banner { margin:14px 14px 0; background:#f3f8ff; border:1px solid #cfe0fb; border-radius:14px; padding:12px 14px; }
@@ -8128,7 +8129,7 @@ const TP_SCREENS = {
       <div class="tfa-hero tfa-hero-blue" style="margin:0 auto 12px;">${tfaI.key}</div>
       <div class="tfa-h" style="text-align:center;margin-top:0;">開啟雙因驗證</div>
       <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器的 6 碼重設。</div></div>
-      <div class="tfa-footer">${tpBtn('立即設定', 'tpStartEnable()')}${tpBtn('稍後再說', 'tpPortalClose()', 'text')}</div></div>`;
+      <div class="tfa-footer">${tpBtn('立即設定', 'tpStartEnable()')}${tpBtn('稍後再說', 'tpPortalLater()', 'text')}</div></div>`;
   },
   // ── 重設路由器管理員密碼 ──
   'rs-need-2fa'() {
@@ -8451,7 +8452,10 @@ function tpSyncAccountLink() {
     lb.textContent = un ? '帳號尚未認證' : '更改綁定信箱';
     row1.classList.toggle('warn', un);
   }
-  const b = document.querySelector('.topbar-btn[title="Account"] .tp-dot'); if (b) b.remove();   // Portal 不再有「稍後再說」紅點
+  const hint = !!(tp && tp.origin === 'portal' && tp.sheetLater && !tpCond.tfaOn && document.body.classList.contains('tp-portal'));
+  const ab = document.querySelector('.topbar-btn[title="Account"]');
+  if (ab) { const d = ab.querySelector('.tp-dot'); if (hint && !d) ab.insertAdjacentHTML('afterbegin', '<i class="tp-dot tp-dot-lg"></i>'); else if (!hint && d) d.remove(); }
+  if (st) st.classList.toggle('hint', hint);
   // 驗證信已寄出、還沒點連結：信箱那一列下方顯示「等待驗證」（開啟信箱／重新寄送）
   const pd = document.getElementById('acc-pending'), pm = inPortal && tp && tp.mailPending;
   if (pd) {
@@ -8610,6 +8614,11 @@ function tpPortalPaint(html, keepScroll) {
   if (dupX && dupX.innerHTML.includes('M5 5l14 14')) dupX.outerHTML = '<span class="tfa-nav-spacer"></span>';
   card.scrollTop = keepScroll ? top : 0;
   ov.classList.add('show');
+}
+// Portal 進入時的雙因提示按「稍後再說」：右上角 Account 頭像加紅點，Account 面板「雙因驗證」旁也有紅點，提醒入口還在這裡（開啟雙因後消失）
+function tpPortalLater() {
+  if (tp && !tpCond.tfaOn) tp.sheetLater = true;
+  tpPortalClose(); tpSyncAccountLink();
 }
 function tpPortalClose() {
   document.getElementById('tfa-web-overlay').classList.remove('show');
