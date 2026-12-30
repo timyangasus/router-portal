@@ -7968,7 +7968,7 @@ function tpPortalCodeNext() {
   const scr = tp.screen;
   if (!(tpPlay && tpPlay.state === 'run')) tpLater(() => { if (tp.screen === scr) tpFetchCode(); }, 1400);   // 示範：驗證器上的 6 碼自動填入（也可自己輸入）
 }
-function tpPhoneHintHtml() { return '<div class="tfa-banner info" id="tp-phone-hint" style="margin:0 0 10px;">請在手機上開啟驗證器 App，找到「ASUS」那一列的 6 碼。</div>'; }
+function tpPhoneHintHtml() { return '<div class="tfa-banner info" id="tp-phone-hint" style="margin:0 0 10px;">請在手機驗證器中查看 ASUS 的 6 碼。</div>'; }
 function tpCodeInput(el) {
   el.value = el.value.replace(/\D/g, '').slice(0, 6);
   const boxes = el.parentElement.querySelectorAll('.tfa-code-boxes div');
@@ -8013,7 +8013,7 @@ const TP_SCREENS = {
           <div style="width:96px;height:96px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">${tpProv(tpCond.provider, 56)}</div>
           <div style="font-size:22px;color:#3a3d42;">tim yang</div><div style="font-size:16px;color:#6c6f75;">${tpCond.hasEmail ? TP_EMAIL : '尚未綁定 Email'}</div>
         </div>
-        <button class="tfa-option tp-sec-row${tpCond.tfaOn ? ' tp-sec-on' : ''}" onclick="tpGo('sec-home')"><span class="tp-sec-tile">${tpCond.tfaOn ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.8-7 9-4.1-1.2-7-4.8-7-9V6l7-3z" stroke="#1e8a46" stroke-width="1.8" stroke-linejoin="round" fill="#fff"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6" stroke="#1e8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : tfaI.key + '<i class="tp-dot" style="top:-3px;right:-3px;"></i>'}</span><span><div class="tfa-option-title">Two-step verification</div>${tpCond.tfaOn ? '<span class="tp-sec-pill">已開啟</span>' : '<div class="tfa-option-desc">未開啟 · 建議開啟，忘記路由器密碼時可自行重設</div>'}</span><span class="tfa-option-chev">${tfaI.chev}</span></button>
+        <button class="tfa-option tp-sec-row${tpCond.tfaOn ? ' tp-sec-on' : ''}" onclick="tpGo('sec-home')"><span class="tp-sec-tile">${tpCond.tfaOn ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.8-7 9-4.1-1.2-7-4.8-7-9V6l7-3z" stroke="#1e8a46" stroke-width="1.8" stroke-linejoin="round" fill="#fff"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6" stroke="#1e8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : tfaI.key + '<i class="tp-dot" style="top:-3px;right:-3px;"></i>'}</span><span><div class="tfa-option-title">Two-step verification</div>${tpCond.tfaOn ? '<span class="tp-sec-pill">已開啟</span>' : '<div class="tfa-option-desc">未開啟 · 建議開啟</div>'}</span><span class="tfa-option-chev">${tfaI.chev}</span></button>
         <button class="tfa-option tp-sec-row" onclick="tpRsStart()"><span class="tp-sec-tile">${tfaI.wifi.replace(/#c26a00/g, '#2f6bdb')}</span><span><div class="tfa-option-title">重設路由器管理員密碼</div><div class="tfa-option-desc">忘記路由器密碼時使用</div></span><span class="tfa-option-chev">${tfaI.chev}</span></button>
       </div>
       <div class="tfa-footer"><button class="tfa-btn tfa-btn-primary" onclick="tpToast('示範：登出')">Logout account</button><button class="tfa-btn tfa-btn-text" onclick="tpToast('示範：刪除帳號')">Delete account</button></div>
@@ -8085,7 +8085,7 @@ const TP_SCREENS = {
     const on = tpCond.tfaOn;
     return tpPage({ left:'close', onLeft:'tpExit()', title:'雙因驗證', body:`
       <div class="tfa-h">雙因驗證（TOTP）</div>
-      <div class="tfa-p">用驗證器 App 產生 6 碼，忘記管理員密碼時可自行重設。</div>
+      <div class="tfa-p">用驗證器 App 產生 6 碼，忘記密碼時可重設。</div>
       ${on ? `<div class="tp-ok-badge">${tpCheckIc(24)}已開啟</div>` : ''}
       <div class="tfa-card"><div class="tfa-card-title">帳號 Email</div><div class="tfa-small">${tp.email ? tpMaskedEmail() : '尚未綁定'}</div></div>`,
       footer: (on ? tpBtn('管理驗證器（換發／關閉）', "tpGo('manage')") : tpBtn('開啟雙因驗證', 'tpStartEnable()'))
@@ -8106,8 +8106,8 @@ const TP_SCREENS = {
     return tpPage({ onLeft:"tpGo('sec-home')", body:`
       ${tpHero('check', 'green')}
       <div class="tfa-h">這個帳號已開啟雙因驗證</div>
-      <div class="tfa-p">可能是你之前在別支手機或別的地方開啟的，所以不會重複開啟。</div>
-      <div class="tfa-card"><div class="tfa-small">想換成這支手機的驗證器，請用「換發」。完成後，舊的驗證器會失效。</div></div>`,
+      <div class="tfa-p">雙因驗證已開啟，不需要重複開啟。</div>
+      <div class="tfa-card"><div class="tfa-small">換手機或驗證器，請用「換發」，舊的會失效。</div></div>`,
       footer: tpBtn('換發驗證器', "tpStartManage('reissue')") + tpBtn('返回', "tpGo('sec-home')", 'text') });
   },
   // 5_013 沒有 Email：先輸入並綁定
@@ -8141,16 +8141,16 @@ const TP_SCREENS = {
     return tpPage({ onLeft: "tpToast('離開就要重新取得新的 QR 碼')", title: rc ? '換發驗證器' : '開啟雙因驗證', body:`
       ${app ? `${tpHero('phone', 'blue')}
       <div class="tfa-h">加入驗證器</div>
-      <div class="tfa-p">把這組金鑰加入驗證器 App，之後用它產生 6 碼。</div>
-      <div class="tfa-banner info">金鑰與 QR 碼<b>只顯示這一次</b>，請在 10 分鐘內完成。</div>
+      <div class="tfa-p">將金鑰加入驗證器 App。</div>
+      <div class="tfa-banner info"><b>只顯示一次</b>，請在 10 分鐘內完成。</div>
       <div class="tfa-field-label" style="margin-top:18px;">金鑰</div>
       <div class="tp-key" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="flex:1;line-height:1.7;">${tpFmtKey(tp.pending).replace(/^((?:\S+ ){3}\S+) /, '$1<br>')}</span><button class="tfa-forgot" style="margin:0;padding:4px 6px;font-size:13px;" onclick="tpCopyKey()">複製</button></div>
       ${tp.qrShow ? `<div class="tp-qr">${tfaQrSvg(tp.pending)}</div>` : ''}
       <div style="text-align:center;margin-top:8px;"><button class="tfa-forgot" onclick="tpToggleQr()">${tp.qrShow ? '收起 QR Code' : '顯示 QR Code'}</button></div>`
       : `<div class="tfa-h">加入驗證器</div>
-      <div class="tfa-p" style="margin-bottom:6px;">用手機相機掃描 QR 碼，會自動開啟驗證器。</div>
+      <div class="tfa-p" style="margin-bottom:6px;">用手機相機掃描 QR 碼。</div>
       <div class="tp-qr">${tfaQrSvg(tp.pending)}</div>
-      <div class="tfa-small" style="text-align:center;margin:-4px 0 10px;">QR 碼只顯示這一次，10 分鐘內有效</div>
+      <div class="tfa-small" style="text-align:center;margin:-4px 0 10px;">只顯示一次，10 分鐘內有效</div>
       <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;"><button class="tfa-forgot" style="font-size:14px;margin-bottom:6px;" onclick="tpToggleKey()">掃不到？輸入金鑰 ${tp.keyShow ? '▴' : '▾'}</button><button class="tfa-forgot" id="tp-no-auth-link" style="font-size:14px;margin-bottom:6px;" onclick="tpGo('portal-no-auth')">還沒有驗證器？</button></div>
       ${tp.keyShow ? `<div class="tp-key" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="flex:1;font-size:14px;">${tpFmtKey(tp.pending)}</span><button class="tfa-forgot" style="margin:0;padding:4px 6px;font-size:13px;" onclick="tpCopyKey()">複製</button></div>` : ''}`}
 `,
@@ -8180,7 +8180,7 @@ const TP_SCREENS = {
       <div class="tp-done">
         ${tpHero('check', 'green')}
         <div class="tfa-h">${rc ? '已換發新的驗證器' : '雙因驗證已開啟'}</div>
-        <div class="tfa-p">${rc ? '舊的驗證器已失效，之後請用新的驗證器取得 6 碼。' : '之後忘記路由器管理員密碼，可以用驗證器上的 6 碼自行重設。'}</div>
+        <div class="tfa-p">${rc ? '舊的驗證器已失效。' : '忘記密碼時，可用驗證器的 6 碼重設。'}</div>
         ${!rc && tp.emailNew ? `<div class="tp-ok-badge" style="justify-content:center;font-size:14px;">${tpCheckIc(20)}Email ${tpMaskedEmail()} 已綁定</div>` : ''}
         ${tpNotifyHtml(rc ? '已換發驗證器' : '雙因驗證已開啟')}
       </div>`,
@@ -8200,7 +8200,7 @@ const TP_SCREENS = {
     const opt = (icon, t, d, c) => `<button class="tfa-option" onclick="${c}"><span>${tfaI[icon]}</span><span><div class="tfa-option-title">${t}</div><div class="tfa-option-desc">${d}</div></span><span class="tfa-option-chev">${tfaI.chev}</span></button>`;
     return tpPage({ onLeft:"tpGo('sec-home')", title:'管理驗證器', body:`
       <div class="tp-ok-badge">${tpCheckIc(24)}雙因驗證已開啟</div>
-      <div class="tfa-p" style="margin:2px 0 10px;">已經開啟，不需要再開啟一次。要換新手機或換驗證器，請用「換發」，完成後舊的驗證器會失效。</div>
+      <div class="tfa-p" style="margin:2px 0 10px;">要換手機或驗證器，請用「換發」，舊的會失效。</div>
       ${opt('phone', '換發驗證器', '換新手機或換驗證器', "tpStartManage('reissue')")}
       ${opt('warn', '關閉雙因驗證', '關閉後無法用 6 碼重設密碼', "tpStartManage('disable')")}
       <div style="text-align:center;margin-top:6px;"><button class="tfa-forgot" onclick="tpGo('rc-choose')">拿不到驗證碼？</button></div>`,
@@ -8237,7 +8237,7 @@ const TP_SCREENS = {
     const row = (n, ic) => `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eef0f3;"><span style="flex:none;display:flex;">${ic}</span><span style="flex:1;"><div style="font-weight:600;">${n}</div><div class="tfa-small" style="margin-top:2px;">用手機相機掃描，前往商店下載</div></span><span style="flex:none;width:76px;height:76px;border:1px solid #e3e6eb;border-radius:8px;padding:4px;background:#fff;">${tfaQrSvg('store:' + n)}</span></div>`;
     return `<div class="tfa-app"><div class="tfa-body" style="padding-top:22px;">
       <div class="tfa-h" style="margin-top:0;">先下載驗證器</div>
-      <div class="tfa-p" style="margin-bottom:10px;">在手機安裝任一款驗證器 App，再回來掃描 QR 碼。</div>
+      <div class="tfa-p" style="margin-bottom:10px;">請先安裝任一款驗證器 App。</div>
       ${row('Google Authenticator', tpGIc)}${row('Microsoft Authenticator', tpMIc)}</div>
       <div class="tfa-footer">${tpBtn('已安裝，回去掃描', 'tpPortalBackToScan()')}</div></div>`;
   },
@@ -8246,7 +8246,7 @@ const TP_SCREENS = {
     return `<div class="tfa-app"><div class="tfa-body" style="padding-top:22px;">
       <div class="tfa-hero tfa-hero-blue" style="margin:0 auto 12px;">${tfaI.key}</div>
       <div class="tfa-h" style="text-align:center;margin-top:0;">開啟雙因驗證</div>
-      <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可以用驗證器的 6 碼自己重設，不必恢復原廠。</div></div>
+      <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器的 6 碼重設。</div></div>
       <div class="tfa-footer">${tpBtn('立即設定', 'tpStartEnable()')}${tpBtn('稍後再說', 'tpPortalClose()', 'text')}</div></div>`;
   },
   // ── 重設路由器管理員密碼 ──
@@ -8296,7 +8296,7 @@ const TP_SCREENS = {
     return tpPage({ onLeft:"tpGo('rs-form')", title:'重設管理員密碼', body:`
       ${tpRouterChip()}
       <div class="tfa-h">輸入驗證器 6 碼</div>
-      ${tp.origin === 'portal' ? tpPhoneHintHtml() : '<div class="tfa-p">打開驗證器 App，輸入「ASUS」那一列目前顯示的 6 碼。</div>'}
+      ${tp.origin === 'portal' ? tpPhoneHintHtml() : '<div class="tfa-p">輸入驗證器 App 中 ASUS 的 6 碼。</div>'}
       ${tpCodeBox('tp-code', tp.totpErr)}
       <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>
       ${tpGetCodeBlock()}`,
@@ -8344,13 +8344,13 @@ const TP_SCREENS = {
   'rc-reauth'() { return tpReauth('重新登入帳號', '為了安全，請再輸入一次密碼。', "tpGo('rc-choose')"); },
 
   // ── 信箱連結驗證（Figma「修改綁定信箱」）──
-  'eb-reauth'() { return tpReauth('重新登入帳號', '為了安全，更改綁定信箱前請再輸入一次密碼。', 'tpPortalClose()'); },
+  'eb-reauth'() { return tpReauth('重新登入帳號', '為了安全，請再輸入一次密碼。', 'tpPortalClose()'); },
   'eb-input'() {
     const acc = tp.mail.purpose === 'account';
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body:`
       ${tpHero('mail', 'blue')}
       <div class="tfa-h">${acc ? '輸入新的電子郵件' : '綁定電子郵件'}</div>
-      <div class="tfa-p">${acc ? `目前綁定：<b>${tpEsc(tp.mail.old)}</b>。我們會寄送驗證信到新的信箱，驗證完成後才會更換。` : '您的帳號尚未認證。請輸入要綁定的電子郵件，我們會寄送驗證信給您，點擊信中的連結即可完成認證。'}</div>
+      <div class="tfa-p">${acc ? `目前綁定：<b>${tpEsc(tp.mail.old)}</b>。驗證完成後才會更換。` : '您的帳號尚未認證。請輸入要綁定的電子郵件，我們會寄送驗證信。'}</div>
       <div class="tfa-field-label">Email</div>
       <input class="tfa-field" id="tp-eb-email" type="email" autocomplete="off" oninput="this.dataset.touched=1">
       <div class="tfa-err" id="tp-eb-err"></div>`,
@@ -8361,8 +8361,8 @@ const TP_SCREENS = {
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title:'帳號安全', body:`
       ${tpHero('mail', 'amber')}
       <div class="tfa-h">請先完成信箱綁定</div>
-      <div class="tfa-p">開啟雙因驗證前，帳號需要先綁定一個可用的信箱。</div>
-      <div class="tfa-card"><div class="tfa-small">拿不到驗證碼時，信箱是唯一的線上管道，所有通知也會寄到這裡。</div></div>`,
+      <div class="tfa-p">開啟雙因驗證前，請先綁定信箱。</div>
+      <div class="tfa-card"><div class="tfa-small">驗證信與通知都會寄到這個信箱。</div></div>`,
       footer: tpBtn('前往綁定信箱', "tpMailStart('bind')") + tpBtn('取消', 'tpPortalClose()', 'text') });
   },
   'eb-sent'() {
@@ -8370,7 +8370,7 @@ const TP_SCREENS = {
       ${tpHero('mail', 'blue')}
       <div class="tfa-h">已寄出驗證信</div>
       <div class="tfa-p">已發送驗證 email 至 <b>${tpEsc(tp.mail.draft)}</b>，請點擊連結完成驗證。</div>
-      <div class="tfa-info">email 發送後 24 小時內若未完成驗證，驗證連結將會失效，請再次輸入您的 email，取得新的驗證連結。</div>`,
+      <div class="tfa-info">驗證連結 24 小時內有效，過期請重新取得。</div>`,
       footer: tpBtn('OK', 'tpMailSentOk()') });   // OK：Portal 先關掉，使用者去信箱點連結（示範：跳出信箱視窗）
   },
   // 從 Account 面板「更改綁定信箱／帳號尚未認證」再點進來（驗證信已寄出、還沒驗證）
@@ -8379,9 +8379,9 @@ const TP_SCREENS = {
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body:`
       ${tpHero('mail', 'amber')}
       <div class="tfa-h">等待信箱驗證</div>
-      <div class="tfa-p">已寄出驗證信至 <b>${tpEsc(m.draft)}</b>，請到信箱點驗證連結，完成後才會生效。</div>
+      <div class="tfa-p">已寄出驗證信至 <b>${tpEsc(m.draft)}</b>，請到信箱點擊連結。</div>
       ${m.purpose === 'account' ? `<div class="tfa-info">驗證完成前，仍使用 <b>${tpEsc(m.old)}</b>。</div>` : ''}
-      <div class="tfa-info">連結 24 小時內有效，過期請重新寄送驗證信。</div>`,
+      <div class="tfa-info">連結 24 小時內有效。</div>`,
       footer: tpBtn('開啟信箱（示範）', 'tpMailWinOpen()') + tpBtn('重新寄送驗證信', 'tpMailResend()', 'text') + tpBtn('改用其他信箱', "tpGo('eb-input')", 'text') });
   },
   // 使用者點了信裡的連結 → 回到 Portal 自動驗證
@@ -8389,23 +8389,23 @@ const TP_SCREENS = {
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body:`
       <div class="tp-spin"></div>
       <div class="tfa-h" style="text-align:center;">驗證中…</div>
-      <div class="tfa-p" style="text-align:center;">正在確認信箱驗證連結，請稍候。</div>` });
+      <div class="tfa-p" style="text-align:center;">請稍候…</div>` });
   },
   'eb-res'() {
     const m = tp.mail, acc = m.purpose === 'account', offer = m.res === 'ok' && !tpCond.tfaOn;   // 雙因還沒開：成功後可以選「前往開啟雙因驗證」，也可以選「完成」
     const d = {
       ok:{ icon:'check', tone:'green', t:'信箱驗證成功', p:`<b>${tpEsc(m.draft)}</b> 已綁定到這個帳號。`, btn: offer ? ['前往開啟雙因驗證', 'tpMailContinue(true)'] : ['完成', 'tpMailContinue()'] },
-      expired:{ icon:'clock', tone:'amber', t:'驗證連結已過期', p:'驗證連結只在 24 小時內有效，請重新輸入信箱取得新的連結。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
-      mismatch:{ icon:'warn', tone:'amber', t:'信箱驗證不一致', p:'驗證連結的信箱與你輸入的不同，請重新輸入並再驗證一次。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
+      expired:{ icon:'clock', tone:'amber', t:'驗證連結已過期', p:'驗證連結已超過 24 小時，請重新取得。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
+      mismatch:{ icon:'warn', tone:'amber', t:'信箱驗證不一致', p:'與輸入的信箱不同，請重新驗證。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
       used:{ icon:'warn', tone:'amber', t:'此信箱已被綁過', p:'這個信箱已綁定到其他帳號，請改用其他信箱。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
-      illegal:{ icon:'warn', tone:'amber', t:'無法驗證這個帳號', p:'這個驗證連結不屬於目前登入的帳號，請重新登入後再試。', btn:['關閉', 'tpPortalClose()'] },
+      illegal:{ icon:'warn', tone:'amber', t:'無法驗證這個帳號', p:'此連結不屬於目前的帳號，請重新登入。', btn:['關閉', 'tpPortalClose()'] },
     }[m.res] || {};
     const okTop = `<div class="tfa-hero tp-solidcheck"><svg viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // 成功：綠底白勾，置中、大一點
     const inner = `${m.res === 'ok' ? okTop : tpHero(d.icon, d.tone)}
       <div class="tfa-h">${d.t}</div>
       <div class="tfa-p">${d.p}</div>
       ${m.res === 'ok' && acc && tpCond.tfaOn ? `<div class="tfa-info">已寄出通知信到原信箱 <b>${tpEsc(m.old)}</b>。</div>` : ''}
-      ${offer ? `<div class="tfa-info" style="text-align:left;">要不要順便開啟雙因驗證？忘記路由器密碼時，可以用驗證器的 6 碼自己重設。不開也沒關係，之後可以從 Account → 雙因驗證開啟。</div>` : ''}`;
+      ${offer ? `<div class="tfa-info" style="text-align:left;">要順便開啟雙因驗證嗎？之後也可以從 Account → 雙因驗證開啟。</div>` : ''}`;
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body: m.res === 'ok' ? `<div class="tp-done">${inner}</div>` : inner,
       footer: tpBtn(d.btn[0], d.btn[1]) + (offer ? tpBtn('完成，先不開啟', 'tpMailContinue()', 'text') : '') });
   },
@@ -8474,7 +8474,7 @@ function tpShowSheet() {
     <div class="tp-sheet-grab"></div>
     <div class="tfa-hero tfa-hero-blue" style="margin:6px auto 10px;">${tfaI.key}</div>
     <div class="tfa-h" style="text-align:center;margin-top:0;">開啟雙因驗證</div>
-    <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可以用驗證器的 6 碼自己重設，不必恢復原廠。</div>
+    <div class="tfa-p" style="text-align:center;">忘記路由器密碼時，可用驗證器的 6 碼重設。</div>
     ${tpBtn('立即設定', 'tpSheetClose();tpStartEnable()')}
     ${tpBtn('稍後再說', 'tpSheetClose(true)', 'text')}</div>`;
   sh.classList.add('show');
