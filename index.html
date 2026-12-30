@@ -9161,10 +9161,16 @@ function tpTick() {
 
 // ── 測試控制 ────────────────────────────────────────────────────────────────
 const TP_PATH_APP = 'Router App 首頁 → 點頭像 → 帳號列 → Account Management → Two-step verification';
+// 面板上顯示的編號（內部 key 不動）：a＝Router App、p＝Portal，依情境順序（開啟 → 換發 → 關閉 → 重設密碼 → 更改綁定信箱 → 異常）
+const TP_CODE = {
+  A:'a1', B:'a2', B3:'a3', B2:'a4', H:'a5', C:'a6', F:'a7', E:'a8', C3:'a9', D1:'a10', D4:'a11',
+  A2:'p1', A3:'p2', B4:'p3', H2:'p4', C2:'p5', G:'p6', G3:'p7', G2:'p8', F2:'p9', E3:'p10', C4:'p11', D5:'p12', D7:'p13',
+};
+const tpCode = k => TP_CODE[k] || k;
 const TP_PRESETS = [
   ['A', '開啟雙因（已有 Email）', 'app', {}, null, TP_PATH_APP + ' → 開啟雙因驗證'],
   ['A2', '開啟雙因（Portal 經雲端）', 'portal', {}, null, 'Portal：右上角 Account → 雙因驗證 → 開啟雙因驗證（Portal 只能用 ASUS 帳號登入，所以沒有社群登入／先綁定 Email 的分支）'],
-  ['B', '未登入 → 登入（無 Email）→ 開啟雙因', 'app', { loggedIn:false, hasEmail:false }, null, 'Router App 首頁（未登入）→ 左上 ☰ → Login → 選 Apple 或 Facebook → Account Binding → 首頁，之後同 B3'],
+  ['B', '未登入 → 登入（無 Email）→ 開啟雙因', 'app', { loggedIn:false, hasEmail:false }, null, 'Router App 首頁（未登入）→ 左上 ☰ → Login → 選 Apple 或 Facebook → Account Binding → 首頁，之後同 a3'],
   ['B3', '已登入 Apple（沒有 Email，先綁定）', 'app', { provider:'apple', hasEmail:false }, null, TP_PATH_APP + ' → 開啟雙因驗證 → 先綁定 Email'],
   ['B2', '開啟時發現已在別處開啟→改走換發', 'app', { alreadyOn:true }, null, TP_PATH_APP + ' → 開啟雙因驗證 → 重新登入後發現已開啟'],
   ['A3', '開啟雙因（信箱尚未認證）', 'portal', { emailBad:true }, null, 'Portal：Account 顯示 ID＋「信箱尚未認證」→ 雙因驗證 → 擋下「請先完成信箱綁定」→ 綁定信箱（填信箱、點信裡連結）→ 選「前往開啟雙因驗證」→ 重新登入 → 信箱 6 碼 → QR → 驗證器 6 碼'],
@@ -9173,7 +9179,7 @@ const TP_PRESETS = [
   ['H2', '關閉雙因驗證（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 雙因驗證 → 管理驗證器 → 關閉雙因驗證'],
   ['C', '重設密碼（Router App 區網）', 'app', { tfaOn:true }, () => tpGo('app-account'), '從 5_007（Account Management）開始 → 重設路由器管理員密碼'],
   ['C2', '重設密碼（Portal 經雲端）', 'portal', { tfaOn:true }, null, 'Portal：Site List 點路由器 → 右側面板 Settings → 重設路由器管理員密碼'],
-  ['G', '雙因未開啟 → 更改綁定信箱（Portal）', 'portal', {}, null, 'Portal：右上角 Account → 更改綁定信箱（雙因未開啟，不用先輸入驗證碼）→ 填信箱 → 已寄出驗證信（OK 後 Portal 先關掉，Account 面板顯示「等待驗證」）→ 到信箱點連結 → 回 Portal 自動驗證 → 成功後（雙因還沒開時）可選「前往開啟雙因驗證」（雙因已開啟的版本看 G3）'],
+  ['G', '雙因未開啟 → 更改綁定信箱（Portal）', 'portal', {}, null, 'Portal：右上角 Account → 更改綁定信箱（雙因未開啟，不用先輸入驗證碼）→ 填信箱 → 已寄出驗證信（OK 後 Portal 先關掉，Account 面板顯示「等待驗證」）→ 到信箱點連結 → 回 Portal 自動驗證 → 成功後（雙因還沒開時）可選「前往開啟雙因驗證」（雙因已開啟的版本看 p7）'],
   ['G3', '雙因已開啟 → 更改綁定信箱（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 更改綁定信箱 → 重新登入 → 輸入驗證器 6 碼（打錯只顯示錯誤、不鎖定）→ 填新信箱 → 已寄出驗證信 → 到信箱點連結 → 成功；原信箱會收到通知信'],
   ['G2', '信箱尚未認證 → 綁定信箱（Portal）', 'portal', { emailBad:true }, null, 'Portal：右上角 Account 顯示 ID＋橘色「信箱尚未認證」→ 點進去 →「驗證您的信箱」綁定電子郵件（填信箱 → 已寄出驗證信 → Account 面板顯示「等待驗證」→ 到信箱點連結，回 Portal 自動驗證）→ 成功後可選「前往開啟雙因驗證」，也可選「完成，先不開啟」回到 Account'],
   ['C3', '重設密碼，但未開啟雙因', 'app', {}, null, TP_PATH_APP + ' → 重設路由器管理員密碼'],
@@ -9212,7 +9218,7 @@ const TP_FORK_SHORT = {
   D4:'分岔：雲端沒有回應', E:'分岔：點「拿不到驗證碼？」', F:'分岔：信箱驗證碼打錯',
 };
 const TP_FORK_LONG = {
-  G:'已從右上角 Account 點進「更改綁定信箱」，停在填信箱的視窗（雙因未開啟，所以不用先重新登入、輸入驗證碼）。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。雙因已開啟的版本看 G3。',
+  G:'已從右上角 Account 點進「更改綁定信箱」，停在填信箱的視窗（雙因未開啟，所以不用先重新登入、輸入驗證碼）。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。雙因已開啟的版本看 p7。',
   G3:'已從右上角 Account 點進「更改綁定信箱」，停在「重新登入帳號」（雙因已開啟，所以要先重新登入、再輸入驗證器 6 碼，才能填新信箱）。之後可自己往下操作。',
   G2:'已從右上角 Account 點進橘色「信箱尚未認證」，停在「驗證您的信箱」視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。',
   H:'已從「管理驗證器」點「關閉雙因驗證」，停在第 1 步「確認是你本人」（10 分鐘內剛確認過會略過）。之後確認身分 → 輸入驗證器驗證碼 → 雙因驗證已關閉，並寄出關閉通知信。關閉後無法再用驗證器驗證碼重設密碼。',
@@ -9398,9 +9404,9 @@ function tpPlayCard() {
   const P = tpPlay; if (!P) return '';
   const n = P.steps.length, idx = TP_PRESETS.findIndex(p => p[0] === P.key);
   const btn = (t, f) => `<button class="tfa-c-btn" onclick="${f}">${t}</button>`;
-  if (P.state === 'run') return `<div class="tp-c-play"><div class="tp-c-play-h">▶ 自動示範 ${P.key}　步驟 ${P.i + 1}／${n}</div><div class="tp-c-play-cap">${P.steps[P.i].cap}</div><div class="tp-c-bar"><i style="width:${Math.round((P.i + 1) / n * 100)}%"></i></div><div class="tfa-c-grid">${btn(P.paused ? '▶ 繼續' : '⏸ 暫停', 'tpPlayPause()')}${btn('✋ 我自己來', 'tpPlayStop(false);tpRenderControls()')}</div></div>`;
-  if (P.state === 'done') return `<div class="tp-c-play done"><div class="tp-c-play-h">⚑ ${TP_FORK_SHORT[P.key] ? '已停在分岔點' : '已帶到起點'}（${P.key}）</div><div class="tp-c-play-cap">${TP_FORK_LONG[P.key]}</div><div class="tfa-c-grid">${btn('↻ 重播', `tpApplyPreset(${idx})`)}${btn('收起', 'tpPlay=null;tpPlayClearBubble();tpRenderControls()')}</div></div>`;
-  return `<div class="tp-c-play"><div class="tp-c-play-h">■ 自動示範已停止（${P.key}）</div><div class="tp-c-play-cap">你已接手；要看分岔點請重播。</div><div class="tfa-c-grid">${btn('↻ 重播', `tpApplyPreset(${idx})`)}${btn('收起', 'tpPlay=null;tpRenderControls()')}</div></div>`;
+  if (P.state === 'run') return `<div class="tp-c-play"><div class="tp-c-play-h">▶ 自動示範 ${tpCode(P.key)}　步驟 ${P.i + 1}／${n}</div><div class="tp-c-play-cap">${P.steps[P.i].cap}</div><div class="tp-c-bar"><i style="width:${Math.round((P.i + 1) / n * 100)}%"></i></div><div class="tfa-c-grid">${btn(P.paused ? '▶ 繼續' : '⏸ 暫停', 'tpPlayPause()')}${btn('✋ 我自己來', 'tpPlayStop(false);tpRenderControls()')}</div></div>`;
+  if (P.state === 'done') return `<div class="tp-c-play done"><div class="tp-c-play-h">⚑ ${TP_FORK_SHORT[P.key] ? '已停在分岔點' : '已帶到起點'}（${tpCode(P.key)}）</div><div class="tp-c-play-cap">${TP_FORK_LONG[P.key]}</div><div class="tfa-c-grid">${btn('↻ 重播', `tpApplyPreset(${idx})`)}${btn('收起', 'tpPlay=null;tpPlayClearBubble();tpRenderControls()')}</div></div>`;
+  return `<div class="tp-c-play"><div class="tp-c-play-h">■ 自動示範已停止（${tpCode(P.key)}）</div><div class="tp-c-play-cap">你已接手；要看分岔點請重播。</div><div class="tfa-c-grid">${btn('↻ 重播', `tpApplyPreset(${idx})`)}${btn('收起', 'tpPlay=null;tpRenderControls()')}</div></div>`;
 }
 document.addEventListener('pointerdown', e => {
   if (!tpPlay || tpPlay.state !== 'run' || !e.isTrusted) return;
@@ -9424,13 +9430,13 @@ function tpRenderControls() {
     <div class="tfa-c-sub">這一欄只用來切換情境，不是產品畫面</div>
     ${tpPlayCard()}
     ${(() => {
-      const pb = (p, i) => `<button class="tfa-c-btn wide${tpActivePreset === p[0] ? ' on' : ''}" onclick="tpApplyPreset(${i})"><b>${p[0]}</b>${TP_FORK_SHORT[p[0]] ? TP_FORK_SHORT[p[0]].replace(/^分岔：/, '') : p[1]}</button>`;
-      const list = TP_PRESETS.map((p, i) => [p, i]).filter(([p]) => p[2] === tpTab);
+      const pb = (p, i) => `<button class="tfa-c-btn wide${tpActivePreset === p[0] ? ' on' : ''}" onclick="tpApplyPreset(${i})"><b>${tpCode(p[0])}</b>${TP_FORK_SHORT[p[0]] ? TP_FORK_SHORT[p[0]].replace(/^分岔：/, '') : p[1]}</button>`;
+      const list = TP_PRESETS.map((p, i) => [p, i]).filter(([p]) => p[2] === tpTab).sort((x, y) => parseInt(tpCode(x[0][0]).slice(1)) - parseInt(tpCode(y[0][0]).slice(1)));
       const cur = TP_PRESETS.find(p => p[0] === tpActivePreset);
       const abn = list.filter(([p]) => TP_FORK_SHORT[p[0]]);
       return `<div class="tp-tabs"><button class="${tpTab === 'portal' ? 'on' : ''}" onclick="tpSetTab('portal')">Portal</button><button class="${tpTab === 'app' ? 'on' : ''}" onclick="tpSetTab('app')">Router App</button></div>
     <div class="tfa-c-sec"><div class="tfa-c-label">正常流程（從頭開始）</div><div class="tfa-c-events">${list.filter(([p]) => !TP_FORK_SHORT[p[0]]).map(([p, i]) => pb(p, i)).join('')}</div></div>
-    <div class="tfa-c-sec"><div class="tfa-c-label">異常流程（自動跑到出問題的那一步）</div><div class="tfa-c-events">${abn.map(([p, i]) => pb(p, i)).join('')}</div>${tpTab === 'portal' ? '<div class="tfa-c-note" style="margin-top:6px;">社群登入（Apple／Google／Facebook）只在 Router App；Portal 僅限 ASUS 帳號，但帳號可能還沒綁可用信箱（Account 顯示 ID＋「信箱尚未認證」），看 A3／G2。</div>' : ''}</div>
+    <div class="tfa-c-sec"><div class="tfa-c-label">異常流程（自動跑到出問題的那一步）</div><div class="tfa-c-events">${abn.map(([p, i]) => pb(p, i)).join('')}</div>${tpTab === 'portal' ? '<div class="tfa-c-note" style="margin-top:6px;">社群登入（Apple／Google／Facebook）只在 Router App；Portal 僅限 ASUS 帳號，但帳號可能還沒綁可用信箱（Account 顯示 ID＋「信箱尚未認證」），看 p2／p8。</div>' : ''}</div>
     ${cur && cur[5] ? `<div class="tfa-c-note" style="margin-top:8px;">路徑：${cur[5]}</div>` : ''}`;
     })()}
     <div class="tfa-c-sec"><details><summary>進階條件</summary>
