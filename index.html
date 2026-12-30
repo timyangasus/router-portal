@@ -8136,7 +8136,7 @@ const TP_SCREENS = {
     return tpPage({ onLeft:"tpGo('sec-home')", title:'重設管理員密碼', body:`
       ${tpHero('warn', 'amber')}
       <div class="tfa-h">尚未開啟雙因驗證</div>
-      <div class="tfa-p">請先開啟雙因驗證，才能用 6 碼重設。</div>`,
+      <div class="tfa-p">開啟後，才能用驗證器的 6 碼重設管理員密碼。</div>`,
       footer: tpBtn('開啟雙因驗證', 'tpStartEnable()') + tpBtn('返回', "tpGo('sec-home')", 'text') });
   },
   'rs-intro'() {
