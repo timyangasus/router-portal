@@ -8462,6 +8462,9 @@ function tpPortalPaint(html, keepScroll) {
   // 「先下載驗證器」只是 QR 頁上的小彈窗：按 × 回上一頁（QR 頁），不是整個流程關掉
   const xAct = tp && tp.screen === 'portal-no-auth' ? "tpGo('qr')" : 'tpPortalClose()';
   card.innerHTML = `<button class="tfa-web-close" onclick="${xAct}">&times;</button>${html}`;
+  // Portal 對話框右上角已經有 ×，左上角同樣動作的圓形 ✕ 就不重複顯示（‹ 返回箭頭不動）
+  const dupX = card.querySelector('.tfa-nav .tfa-nav-btn[onclick="tpPortalClose()"]');
+  if (dupX && dupX.innerHTML.includes('M5 5l14 14')) dupX.outerHTML = '<span class="tfa-nav-spacer"></span>';
   card.scrollTop = keepScroll ? top : 0;
   ov.classList.add('show');
 }
@@ -9014,7 +9017,8 @@ let tpTab = 'portal';   // 測試控制欄的分頁：Portal／Router App（預�
 function tpSetTab(t) { tpTab = t; tpRenderControls(); }
 // 進入 Portal 且還沒開雙因：先問要不要開啟（立即設定／稍後再說）；已開啟、或已被其他操作帶走就不跳
 function tpPortalPromptLater() {
-  if (tp && tp.origin === 'portal' && !tpCond.tfaOn) tpLater(() => { if (tp && tp.origin === 'portal' && !tpCond.tfaOn && tp.screen === 'portal-idle') tpGo('portal-prompt'); }, 800);
+  // 雙因沒開、而且信箱已綁定才推薦；信箱還沒綁（帳號尚未認證）先不跳，避免流程變很長
+  if (tp && tp.origin === 'portal' && !tpCond.tfaOn && !tpPortalUnbound()) tpLater(() => { if (tp && tp.origin === 'portal' && !tpCond.tfaOn && !tpPortalUnbound() && tp.screen === 'portal-idle') tpGo('portal-prompt'); }, 800);
 }
 function tpApplyPreset(i) {
   const [key, , origin, cond, after] = TP_PRESETS[i];
