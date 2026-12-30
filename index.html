@@ -7940,7 +7940,7 @@ const TP_SCREENS = {
       <div class="tp-ok-badge">${tpCheckIc(24)}雙因驗證已開啟</div>
       <div class="tfa-p" style="margin:2px 0 10px;">要換手機或驗證器，請用「換發」，舊的會失效。</div>
       ${opt('phone', '換發驗證器', '換新手機或換驗證器', 'tpStartReissue()')}
-      ${opt('warn', '關閉雙因驗證', '關閉後無法用 6 碼重設密碼', "tpStartManage('disable')")}
+      ${opt('warn', '關閉雙因驗證', '關閉後無法用 6 碼重設密碼', 'tpStartDisable()')}
       <div style="text-align:center;margin-top:6px;"><button class="tfa-forgot" onclick="tpGo('rc-choose')">拿不到驗證碼？</button></div>`,
       footer: tpBtn('返回', "tpGo('sec-home')", 'text') });
   },
@@ -8547,6 +8547,8 @@ function tpMgIdentity() {
 }
 function tpStartRecover(a, back) { tp.flow = 'recover'; tp.action = a; tp.rcBack = back || 'rc-choose'; tpGo('rc-reauth'); }
 // 換發驗證器：要換發就表示舊驗證器可能已經用不了，不能再要求舊驗證器的 6 碼 → 跟「拿不到驗證碼」同一套：重新登入 → 信箱 6 碼 → 掃新 QR → 新驗證器 6 碼
+// 關閉雙因驗證：同樣不能要求驗證器 6 碼（驗證器打不開的人也要能關）→ 重新登入 → 信箱 6 碼 → 關閉；不另外判斷「有沒有驗證器」，一律走信箱
+function tpStartDisable() { tpStartRecover('disable', tp.screen === 'en-already' ? 'en-already' : 'manage'); }
 function tpStartReissue() { tpStartRecover('reissue', tp.screen === 'en-already' ? 'en-already' : 'manage'); }
 function tpRsStart() { tpGo(!tpCond.tfaOn ? 'rs-need-2fa' : tp.origin === 'portal' ? 'rs-reauth' : 'rs-intro'); }   // Portal 沒有說明頁，直接重新登入
 function tpReauthSubmit() {
@@ -9312,10 +9314,8 @@ const TP_PAGES = [
   ['5_018', 'done-enable', '雙因驗證已開啟，開啟通知信已寄出', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'enable'; tpGo('done'); })],
   ['5_019', 'qr-expired', '待啟用密鑰逾時（10 分鐘），要重新開始', () => tpJump({}, 'app', () => { tp.flow = 'enable'; tpGo('qr-expired'); })],
   ['5_024', 'no-auth', '找不到驗證器：按「加入驗證器」後手機找不到驗證器，推薦去商店下載（裝完回 5_016 再按一次）', () => tpJump({}, 'app', () => { tp.flow = 'enable'; tp.email = TP_EMAIL; tpGenPending(); tpGo('qr'); tpNoAuthSheet(); })],
-  ['5_025', 'no-auth-get', '取得驗證碼時找不到驗證器：App 被刪或換手機，改用信箱驗證', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'reissue'; tp.action = 'reissue'; tp.mgSkipped = false; tpGo('mg-code'); tpNoAuthGetSheet(); })],
+  ['5_025', 'no-auth-get', '取得驗證碼時找不到驗證器：App 被刪或換手機，改用信箱驗證', () => tpJump({ tfaOn:true }, 'app', () => { tpGo('rs-code'); tpNoAuthGetSheet(); })],
   ['5_020', 'manage', '管理驗證器（已開啟）：換發或關閉', () => tpJump({ tfaOn:true }, 'app', () => tpGo('manage'))],
-  ['5_022', 'mg-verify-disable', '關閉 第 1 步：確認是你本人（10 分鐘內剛確認過就略過）', () => tpJump({ tfaOn:true }, 'app', () => { tp.authAt = 0; tpStartManage('disable'); })],
-  ['5_027', 'mg-code-disable', '關閉 第 2 步：輸入驗證器 6 碼', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'reissue'; tp.action = 'disable'; tp.mgSkipped = false; tpGo('mg-code'); })],
   ['5_023', 'off-done', '雙因驗證已關閉', () => tpJump({}, 'app', () => tpGo('off-done'))],
   ['5_030', 'rs-need-2fa', '重設管理員密碼：尚未開啟雙因，先去開啟', () => tpJump({}, 'app', () => tpRsStart())],
   ['5_031', 'rs-intro', '重設管理員密碼：說明（不需要原密碼，需要驗證器 6 碼；只有 Router App 有，Portal 沒有這頁，直接重新登入）', () => tpJump({ tfaOn:true }, 'app', () => tpRsStart())],
