@@ -8802,7 +8802,11 @@ function tpMailSend() {
     ['已被使用', () => { const x = document.getElementById('tp-eb-err'); if (x) x.textContent = '此信箱已被其他帳號使用，請改用其他信箱。'; }],
   ]);
 }
-function tpMailResend() { tpToast('已重新寄送驗證信'); }
+function tpMailResend() {   // Portal 對話框裡沒有 toast 的位置：按鈕文字短暫變成「已重新寄送 ✓」，跟 Account 面板一致
+  const b = document.querySelector('#tfa-web-card .tfa-footer button[onclick="tpMailResend()"]'); if (!b || b.dataset.busy) return;
+  const t = b.textContent; b.dataset.busy = 1; b.textContent = '已重新寄送 ✓';
+  tpLater(() => { b.textContent = t; delete b.dataset.busy; }, 2000);
+}
 // 「已寄出驗證信」按 OK：Portal 對話框先關掉（不會停在那邊等），記下「等待驗證」；示範再跳出使用者的信箱視窗
 function tpMailSentOk() {
   const m = tp.mail; tp.mailPending = { purpose:m.purpose, draft:m.draft, old:m.old };
