@@ -1805,6 +1805,40 @@ body {
 .account-row .acc-st { flex:none; font-size:12px; color:#8a8f98; }
 .account-row .acc-st.on { color:#1e7a3a; font-weight:600; }
 .account-row .acc-chev { flex:none; }
+
+/* 第三方登入示範視窗（Google／Facebook／Apple／WeChat）：像瀏覽器彈出視窗，只選帳號、不收帳密 */
+#oauth-overlay { position:fixed; inset:0; z-index:800; background:rgba(20,30,60,0.38); display:none; align-items:center; justify-content:center; }
+#oauth-overlay.show { display:flex; }
+.oa-win { width:440px; max-width:92vw; background:#fff; border-radius:12px; box-shadow:0 18px 60px rgba(10,20,50,0.35); overflow:hidden; font-family:inherit; color:#202124; }
+.oa-bar { display:flex; align-items:center; gap:10px; padding:10px 14px; background:#f1f3f4; border-bottom:1px solid #dadce0; }
+.oa-dots { display:flex; gap:6px; } .oa-dots i { width:11px; height:11px; border-radius:50%; background:#d0d3d7; display:block; }
+.oa-url { flex:1; display:flex; align-items:center; gap:6px; background:#fff; border-radius:14px; padding:4px 12px; font-size:12.5px; color:#5f6368; }
+.oa-x { border:none; background:none; font-size:20px; color:#888; cursor:pointer; line-height:1; padding:0 2px; }
+.oa-body { padding:30px 36px 28px; min-height:360px; display:flex; flex-direction:column; }
+.oa-logo { text-align:center; font-size:26px; font-weight:600; letter-spacing:-0.5px; margin-bottom:14px; }
+.oa-h { font-size:22px; text-align:center; margin:0 0 6px; font-weight:500; }
+.oa-sub { font-size:14px; color:#5f6368; text-align:center; margin-bottom:22px; line-height:1.5; }
+.oa-acc { display:flex; align-items:center; gap:14px; padding:12px 6px; border-top:1px solid #e0e0e0; cursor:pointer; }
+.oa-acc:last-of-type { border-bottom:1px solid #e0e0e0; }
+.oa-acc:hover { background:#f6f8fb; }
+.oa-av { width:38px; height:38px; border-radius:50%; background:#7b6cf6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+.oa-acc b { display:block; font-size:15px; font-weight:500; } .oa-acc span { font-size:13px; color:#5f6368; }
+.oa-note { font-size:13px; color:#5f6368; line-height:1.6; margin:16px 0; }
+.oa-note li { margin-bottom:4px; }
+.oa-btns { display:flex; gap:12px; justify-content:flex-end; margin-top:auto; padding-top:22px; }
+.oa-btn { border:none; border-radius:20px; padding:10px 22px; font-size:14.5px; font-weight:500; cursor:pointer; font-family:inherit; }
+.oa-btn.sec { background:#fff; color:#1a73e8; }
+.oa-btn.pri { color:#fff; }
+.oa-btn.full { width:100%; }
+.oa-chip { display:inline-flex; align-items:center; gap:8px; border:1px solid #dadce0; border-radius:20px; padding:5px 14px 5px 6px; font-size:13.5px; margin:0 auto 18px; }
+.oa-chip .oa-av { width:24px; height:24px; font-size:12px; }
+.oa-opt { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1.5px solid #d2d2d7; border-radius:12px; margin-bottom:10px; cursor:pointer; }
+.oa-opt.on { border-color:#0071e3; background:#f5f9ff; }
+.oa-opt .rd { width:18px; height:18px; border-radius:50%; border:2px solid #b0b0b5; flex-shrink:0; margin-top:2px; box-sizing:border-box; }
+.oa-opt.on .rd { border:5px solid #0071e3; }
+.oa-opt b { display:block; font-size:14.5px; font-weight:600; } .oa-opt span { font-size:12.5px; color:#6e6e73; }
+.oa-center { text-align:center; }
+@media (max-width:480px){ .oa-body{ padding:24px 20px; } }
 .account-logout-btn { width:100%;padding:10px;background:#1565C0;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px; }
 .account-logout-btn:hover { background:#0D47A1; }
 .account-footer { border-top:1px solid rgba(0,0,0,0.07);padding-top:14px;display:flex;flex-direction:column;gap:10px; }
@@ -2136,19 +2170,19 @@ body {
           <div class="signin-method-icon signin-method-asus">A</div>
           <span class="signin-method-label">ASUS</span>
         </button>
-        <button class="signin-method-item" onclick="doThirdPartySignin('Google')">
+        <button class="signin-method-item" onclick="startThirdPartySignin('Google')">
           <div class="signin-method-icon signin-method-google">G</div>
           <span class="signin-method-label">Google</span>
         </button>
-        <button class="signin-method-item" onclick="doThirdPartySignin('Facebook')">
+        <button class="signin-method-item" onclick="startThirdPartySignin('Facebook')">
           <div class="signin-method-icon signin-method-facebook">f</div>
           <span class="signin-method-label">Facebook</span>
         </button>
-        <button class="signin-method-item" onclick="doThirdPartySignin('Apple')">
+        <button class="signin-method-item" onclick="startThirdPartySignin('Apple')">
           <div class="signin-method-icon signin-method-apple">&#63743;</div>
           <span class="signin-method-label">Apple</span>
         </button>
-        <button class="signin-method-item" onclick="doThirdPartySignin('WeChat')">
+        <button class="signin-method-item" onclick="startThirdPartySignin('WeChat')">
           <div class="signin-method-icon signin-method-wechat">W</div>
           <span class="signin-method-label">WeChat</span>
         </button>
@@ -2822,6 +2856,12 @@ body {
     <div class="pin-binding-text" style="margin-bottom:0;">綁定中...</div>
   </div>
 </div>
+
+<!-- 第三方登入示範視窗（1_015～1_022） -->
+<div id="oauth-overlay"><div class="oa-win">
+  <div class="oa-bar"><div class="oa-dots"><i></i><i></i><i></i></div><div class="oa-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="#5f6368"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg><span id="oauth-host"></span></div><button class="oa-x" onclick="oauthClose()" aria-label="關閉">&times;</button></div>
+  <div class="oa-body" id="oauth-body"></div>
+</div></div>
 
 <!-- Sign in flow: Sign up (3_030) completion -> Sites list (2_020), spinner only, no label -->
 <div class="pin-binding-overlay" id="signup-complete-loading-overlay">
@@ -4147,6 +4187,7 @@ function registerFlow(key, label, show, teardown) {
 }
 
 function switchDemoFlow(flow) {
+  if (typeof oauthHide === 'function') oauthHide();   // 第三方登入示範視窗不跨流程殘留
   clearDemoPath();
   closeAllFlowPopups();
   Object.values(FLOWS).forEach(f => f.teardown && f.teardown());
@@ -4276,6 +4317,30 @@ registerPage('1_014', 'Sign in 頁（替代版型）', 'signin', function () {
   goSignin();
 }, 'view:signin-classic',
   'Sign in 頁的替代版型：跳過選擇登入方式，直接進入 ASUS VIP 帳號密碼表單（與 1_012 討論比較用）');
+
+registerPage('1_015', 'Google 登入 1：選擇帳戶', 'signin', function () { oauthOpen('Google', 1, false); }, 'oauth:Google:1',
+  '點 Google 圖示後的第三方登入示範視窗（第 1 步）：選擇帳戶；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_016', 'Google 登入 2：授權', 'signin', function () { oauthOpen('Google', 2, false); }, 'oauth:Google:2',
+  '點 Google 圖示後的第三方登入示範視窗（第 2 步）：授權（ASUS Router Portal 想要存取你的 Google 帳戶）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_017', 'Facebook 登入 1：以 tim yang 的身分繼續', 'signin', function () { oauthOpen('Facebook', 1, false); }, 'oauth:Facebook:1',
+  '點 Facebook 圖示後的第三方登入示範視窗（第 1 步）：以 tim yang 的身分繼續；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_018', 'Facebook 登入 2：授權', 'signin', function () { oauthOpen('Facebook', 2, false); }, 'oauth:Facebook:2',
+  '點 Facebook 圖示後的第三方登入示範視窗（第 2 步）：授權（將收到公開個人檔案與電子郵件）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_019', 'Apple 登入 1：Sign in with Apple：分享／隱藏我的電子郵件', 'signin', function () { oauthOpen('Apple', 1, false); }, 'oauth:Apple:1',
+  '點 Apple 圖示後的第三方登入示範視窗（第 1 步）：Sign in with Apple：分享／隱藏我的電子郵件；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_020', 'Apple 登入 2：面容 ID 確認', 'signin', function () { oauthOpen('Apple', 2, false); }, 'oauth:Apple:2',
+  '點 Apple 圖示後的第三方登入示範視窗（第 2 步）：面容 ID 確認；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_021', 'WeChat 登入 1：掃碼登入', 'signin', function () { oauthOpen('WeChat', 1, false); }, 'oauth:WeChat:1',
+  '點 WeChat 圖示後的第三方登入示範視窗（第 1 步）：掃碼登入（QR 碼；示範時自動往下）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+
+registerPage('1_022', 'WeChat 登入 2：掃描成功，手機確認登入', 'signin', function () { oauthOpen('WeChat', 2, false); }, 'oauth:WeChat:2',
+  '點 WeChat 圖示後的第三方登入示範視窗（第 2 步）：掃描成功，手機確認登入（示範時自動往下）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
 
 registerFlow('main', '2_MAIN_FLOW', function () {
   document.getElementById('page-login').classList.add('hidden');
@@ -6677,6 +6742,72 @@ function doSignin() {
 
 // Signing in via a method OTHER than ASUS VIP (1_012's Google/Facebook/Apple/
 // WeChat icons) -- demo-only loading transition.
+
+// ── 第三方登入示範：每個方式 2 個畫面（選帳號／授權），最後轉圈圈進主畫面（doThirdPartySignin） ──
+const OAUTH_ACC = { name:'tim yang', email:'asus123@gmail.com', icloud:'asus123@icloud.com', relay:'k7x2m9q4tp@privaterelay.appleid.com' };
+const OAUTH_META = {
+  Google:   { host:'accounts.google.com',   color:'#1a73e8', pages:['1_015', '1_016'] },
+  Facebook: { host:'www.facebook.com',      color:'#1877F2', pages:['1_017', '1_018'] },
+  Apple:    { host:'appleid.apple.com',     color:'#000',    pages:['1_019', '1_020'] },
+  WeChat:   { host:'open.weixin.qq.com',    color:'#07C160', pages:['1_021', '1_022'] },
+};
+let oauth = { p:'', step:1, auto:false, toast:'', timer:null, appleHide:false };
+const oaAv = (t, bg) => `<div class="oa-av"${bg ? ` style="background:${bg}"` : ''}>${t}</div>`;
+const OA_LOGO = {
+  Google: '<div class="oa-logo"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>',
+  Facebook: '<div class="oa-logo"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.6 15.4l.5-3.4h-3.2V9.8c0-.9.5-1.8 1.9-1.8h1.5V5.100s-1.300-.2-2.600-.2c-2.600 0-4.300 1.600-4.300 4.500V12H7.500v3.400h2.900V24h3.500v-8.600h2.700z"/></svg></div>',
+  Apple: '<div class="oa-logo"><svg width="40" height="40" viewBox="0 0 24 24" fill="#000"><path d="M16.4 12.600c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.8-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 6.900 1.200 9.200.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600 0 0-2.500-1-2.500-3.800zM14.100 5.800c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.200-.5 2.800-1.300z"/></svg></div>',
+  WeChat: '<div class="oa-logo"><svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#07C160"/><ellipse cx="9.500" cy="10" rx="4.800" ry="4" fill="#fff"/><ellipse cx="15" cy="14" rx="4" ry="3.300" fill="#fff" stroke="#07C160" stroke-width="1"/></svg></div>',
+};
+function oaQr() {   // 示範用 QR：固定圖樣（不是真的 QR）
+  let seed = 7, r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280, n = 25, cell = 8, out = '';
+  const fin = (x, y) => (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (fin(x, y)) continue; if (r() > 0.52) out += `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}"/>`; }
+  const f = (x, y) => `<rect x="${x * cell}" y="${y * cell}" width="${cell * 7}" height="${cell * 7}" fill="#000"/><rect x="${(x + 1) * cell}" y="${(y + 1) * cell}" width="${cell * 5}" height="${cell * 5}" fill="#fff"/><rect x="${(x + 2) * cell}" y="${(y + 2) * cell}" width="${cell * 3}" height="${cell * 3}" fill="#000"/>`;
+  return `<svg width="190" height="190" viewBox="0 0 ${n * cell} ${n * cell}" fill="#000">${out}${f(0, 0)}${f(n - 7, 0)}${f(0, n - 7)}</svg>`;
+}
+function oauthBodyHtml() {
+  const { p, step } = oauth, c = OAUTH_META[p].color, A = OAUTH_ACC;
+  const btns = (pri, sec) => `<div class="oa-btns">${sec ? `<button class="oa-btn sec" onclick="oauthClose()">${sec}</button>` : ''}<button class="oa-btn pri" style="background:${c}" onclick="oauthNext()">${pri}</button></div>`;
+  if (p === 'Google' && step === 1) return `${OA_LOGO.Google}<div class="oa-h">選擇帳戶</div><div class="oa-sub">繼續使用「ASUS Router Portal」</div>
+    <div class="oa-acc" onclick="oauthNext()">${oaAv('T')}<div><b>${A.name}</b><span>${A.email}</span></div></div>
+    <div class="oa-acc" style="cursor:default;opacity:.55">${oaAv('+', '#e8eaed')}<div><b style="color:#5f6368">使用其他帳戶</b></div></div>`;
+  if (p === 'Google') return `${OA_LOGO.Google}<div class="oa-center"><div class="oa-chip">${oaAv('T')}${A.email}</div></div><div class="oa-h" style="font-size:20px">ASUS Router Portal 想要存取你的 Google 帳戶</div>
+    <ul class="oa-note"><li>查看你的姓名與個人資料圖片</li><li>查看你的電子郵件地址</li></ul>${btns('繼續', '取消')}`;
+  if (p === 'Facebook' && step === 1) return `${OA_LOGO.Facebook}<div class="oa-h">登入 Facebook</div><div class="oa-sub">使用你目前的 Facebook 帳號繼續</div>
+    <div class="oa-acc" onclick="oauthNext()">${oaAv('T', '#1877F2')}<div><b>${A.name}</b><span>以此身分繼續</span></div></div>
+    <div class="oa-btns"><button class="oa-btn pri full" style="background:${c}" onclick="oauthNext()">以 ${A.name} 的身分繼續</button></div>`;
+  if (p === 'Facebook') return `${OA_LOGO.Facebook}<div class="oa-h" style="font-size:20px">ASUS Router Portal 將收到你的公開個人檔案與電子郵件地址</div>
+    <div class="oa-center" style="margin:10px 0"><div class="oa-chip">${oaAv('T', '#1877F2')}${A.name}</div></div>
+    <div class="oa-note">你可以隨時在 Facebook 設定中移除 ASUS Router Portal 的存取權限。</div>${btns('繼續', '取消')}`;
+  if (p === 'Apple' && step === 1) return `${OA_LOGO.Apple}<div class="oa-h">使用 Apple ID 登入「ASUS Router Portal」</div><div class="oa-sub">${A.name}</div>
+    <div class="oa-opt${oauth.appleHide ? '' : ' on'}" onclick="oauth.appleHide=false;oauthRender()"><div class="rd"></div><div><b>分享我的電子郵件</b><span>${A.icloud}</span></div></div>
+    <div class="oa-opt${oauth.appleHide ? ' on' : ''}" onclick="oauth.appleHide=true;oauthRender()"><div class="rd"></div><div><b>隱藏我的電子郵件</b><span>${A.relay}</span></div></div>${btns('繼續', '取消')}`;
+  if (p === 'Apple') return `${OA_LOGO.Apple}<div class="oa-h">使用面容 ID 確認</div><div class="oa-sub">確認後即可登入「ASUS Router Portal」</div>
+    <div class="oa-center" style="margin:8px 0 6px;cursor:pointer" onclick="oauthNext()"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.3" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.500v1.500M15 9.500v1.500M12 9.500v3.500h-1M9 16c1.800 1.400 4.200 1.400 6 0"/></svg></div>${btns('使用面容 ID 繼續', '取消')}`;
+  if (p === 'WeChat' && step === 1) return `${OA_LOGO.WeChat}<div class="oa-h">微信掃碼登入</div><div class="oa-sub">請使用微信掃描二維碼，登入「ASUS Router Portal」</div>
+    <div class="oa-center" style="cursor:pointer" onclick="oauthNext()">${oaQr()}</div><div class="oa-sub" style="margin:14px 0 0;font-size:12.5px">打開微信，點擊「掃一掃」</div>`;
+  return `${OA_LOGO.WeChat}<div class="oa-center" style="margin-top:8px;cursor:pointer" onclick="oauthNext()"><div style="width:74px;height:74px;border-radius:50%;background:#07C160;margin:0 auto 14px;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+    <div class="oa-h" style="font-size:20px">掃描成功</div><div class="oa-sub">請在手機微信上點擊「確認登入」</div>
+    <div class="oa-chip" style="margin:6px auto 0">${oaAv('T', '#07C160')}${A.name}</div></div>`;
+}
+function oauthRender() {
+  document.getElementById('oauth-host').textContent = OAUTH_META[oauth.p].host;
+  document.getElementById('oauth-body').innerHTML = oauthBodyHtml();
+}
+function oauthOpen(p, step, auto, toast) {
+  clearTimeout(oauth.timer);
+  oauth = { p, step, auto: !!auto, toast: toast || '', timer: null, appleHide: oauth.appleHide && oauth.p === p };
+  oauthRender();
+  document.getElementById('oauth-overlay').classList.add('show');
+  markCurrentPage('oauth:' + p + ':' + step);
+  if (auto && p === 'WeChat') oauth.timer = setTimeout(oauthNext, step === 1 ? 2600 : 2000);   // 掃碼、手機確認都是在手機上發生，示範自動往下
+}
+function startThirdPartySignin(p, toast) { oauthOpen(p, 1, true, toast); }
+function oauthNext() { if (oauth.step < 2) oauthOpen(oauth.p, 2, oauth.auto, oauth.toast); else oauthDone(); }
+function oauthHide() { clearTimeout(oauth.timer); document.getElementById('oauth-overlay').classList.remove('show'); }
+function oauthClose() { oauthHide(); markCurrentPage('view:signin'); }   // 取消：回到 Sign in 頁
+function oauthDone() { const { p, toast } = oauth; oauthHide(); doThirdPartySignin(p, toast); }
 function doThirdPartySignin(provider, addedDeviceToast) {
   document.getElementById('signup-complete-loading-overlay').classList.add('show');
   setTimeout(() => {
