@@ -8867,14 +8867,14 @@ function tpConfirmSubmit() {
 function tpSendCode(purpose) {
   tp.codePurpose = purpose;
   tp.code = String(Math.floor(100000 + Math.random() * 900000));
-  tp.codeExpired = false; tp.codeTries = 0; tp.codeErr = '';
+  tp.codeExpired = false; tp.codeErr = '';
   tpStartCooldown();
   tpGo('em-code');
 }
 function tpResendCode() {
   if (tp.resendLeft > 0) return;
   tp.code = String(Math.floor(100000 + Math.random() * 900000));
-  tp.codeExpired = false; tp.codeTries = 0; tp.codeErr = '';
+  tp.codeExpired = false; tp.codeErr = '';
   tpStartCooldown(); tpGo('em-code'); tpToast('已重新寄送驗證碼');
 }
 function tpStartCooldown() {
@@ -8903,9 +8903,7 @@ function tpVerifyEmailCode() {
   if (!tp.code) return setErr('這組驗證碼已失效，請重新寄送。');
   if (tp.codeExpired) return setErr('驗證碼已過期，請重新寄送。');
   if (v !== tp.code) {
-    tp.codeTries++;
-    if (tp.codeTries >= 5) { tp.code = ''; tpRenderControls(); return setErr('錯誤次數過多，這組驗證碼已失效，請重新寄送。'); }
-    return setErr(`驗證碼錯誤，還可以再試 ${5 - tp.codeTries} 次。`);
+    return setErr('驗證碼錯誤，請再確認信箱收到的 6 位數。');   // 打錯就一直讓他重輸：不計次、不鎖定、不作廢（驗證碼 10 分鐘內有效）
   }
   tp.codeErr = ''; tp.code = ''; tpHideNotif();
   if (tp.flow !== 'enable' && tp.action === 'disable') return tpDisableDone();
@@ -9291,14 +9289,14 @@ const TP_FORK_LONG = {
   D1:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   E3:'在「管理驗證器」點「拿不到驗證碼？」就進到這裡。選「重新開啟」：驗證信箱後換發新驗證器。',
   E4:'同 E3，在這裡改選「關閉雙因驗證」：驗證信箱後直接關閉。',
-  F2:'信箱驗證碼輸入錯誤，會顯示錯誤並可再試；錯太多次要重新寄送。',
+  F2:'信箱驗證碼輸入錯誤：6 碼下面顯示錯誤，可一直重輸，不計次、不鎖定、驗證碼也不會因為打錯而作廢（10 分鐘內有效）。後端仍有次數限流，只是畫面不顯示。',
   C4:'帳號還沒開啟雙因驗證，就從 Site List 右側面板 Settings 點「重設路由器管理員密碼」，會被擋在這裡。',
   D5:'在「輸入驗證器 6 碼」頁，6 碼打錯：錯誤直接顯示在 6 碼下面，6 格清空可以一直重輸，不會鎖定、也進不到下一步（驗證器 6 碼每 30 秒換一組）。後端仍保有次數限流，只是畫面不顯示成鎖定。',
   D7:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
   D4:'雲端沒有回應（逾時），所以沒人能確認 6 碼對不對。路由器的密碼不會被改動，可以再試一次。',
   E:'在「管理驗證器」點「拿不到驗證碼？」就進到這裡。選「重新開啟」：驗證信箱後換發新驗證器。',
   E2:'同 E，在這裡改選「關閉雙因驗證」：驗證信箱後直接關閉。',
-  F:'信箱驗證碼輸入錯誤，會顯示錯誤並可再試；錯太多次要重新寄送。',
+  F:'信箱驗證碼輸入錯誤：6 碼下面顯示錯誤，可一直重輸，不計次、不鎖定、驗證碼也不會因為打錯而作廢（10 分鐘內有效）。後端仍有次數限流，只是畫面不顯示。',
 };
 let tpPlay = null, tpPlayTok = 0;
 const tpSleepP = ms => new Promise(r => setTimeout(r, ms));
@@ -9519,7 +9517,7 @@ function tpRenderControls() {
         <li class="tfa-c-pending">開啟用的 API、totp_code、req_id、entry 等「新增」名稱為暫定</li>
       </ul>
       <div class="tfa-c-label" style="margin-top:8px;">規則（取自 spec）</div>
-      <ul><li>信箱驗證碼 10 分鐘、單次、錯 5 次作廢</li><li>待啟用密鑰 10 分鐘內有效，QR 只顯示一次（160 bit）</li><li>6 碼前後各 1 格，用過的不再接受</li><li>換發 → 新密鑰啟用、舊密鑰作廢，不設等待期，沒有備用碼</li><li>雲端拒絕或逾時，新密碼不寫入</li></ul>
+      <ul><li>信箱驗證碼 10 分鐘、單次；打錯只顯示錯誤、可一直重輸，不鎖定（後端仍有限流，畫面不顯示）</li><li>待啟用密鑰 10 分鐘內有效，QR 只顯示一次（160 bit）</li><li>6 碼前後各 1 格，用過的不再接受</li><li>換發 → 新密鑰啟用、舊密鑰作廢，不設等待期，沒有備用碼</li><li>雲端拒絕或逾時，新密碼不寫入</li></ul>
     </details></div>`;
 }
 
@@ -9551,7 +9549,7 @@ const TP_PAGES = [
   ['5_011', 'en-reauth', '開啟雙因：當下重新登入帳號（不接受舊登入狀態）', () => tpJump({}, 'app', () => tpStartEnable())],
   ['5_012', 'en-already', '已開啟雙因：不能重複開啟，改走換發', () => tpJump({ tfaOn:true }, 'app', () => tpGo('en-already'))],
   ['5_013', 'em-input', '帳號沒有 Email：先輸入並綁定（如 WeChat 登入）', () => tpJump({ hasEmail:false }, 'app', () => tpGo('em-input'))],
-  ['5_015', 'em-code', '信箱 6 碼：重新登入後自動寄出，輸入 6 碼（10 分鐘、單次、錯 5 次作廢）', () => tpJump({}, 'app', () => { tp.flow = 'enable'; tpSendCode('enable'); })],
+  ['5_015', 'em-code', '信箱 6 碼：重新登入後自動寄出，輸入 6 碼（10 分鐘、單次；打錯只顯示錯誤、可一直重輸，不鎖定）', () => tpJump({}, 'app', () => { tp.flow = 'enable'; tpSendCode('enable'); })],
   ['5_016', 'qr', '開啟驗證：Router App 按鈕直接開啟驗證器／複製金鑰，Portal 顯示 QR 碼', tpToQr(false)],
   ['5_017', 'totp-confirm', '輸入驗證器上的 6 碼，啟用雙因', () => tpJump({}, 'app', () => { tp.flow = 'enable'; tpGenPending(); tpAddAuth(true); tpGo('totp-confirm'); })],
   ['5_018', 'done-enable', '雙因驗證已開啟，開啟通知信已寄出', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'enable'; tpGo('done'); })],
