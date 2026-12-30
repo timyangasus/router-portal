@@ -3875,18 +3875,18 @@ body {
   <div class="account-name">ASUS</div>
   <div class="account-email">asus123@gmail.com</div>
   <div class="account-rows">
-    <a class="account-row" href="#" onclick="accountChangeEmail(); return false;">
-      <span class="acc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="acc-lbl">更改綁定信箱</span>
-      <svg class="acc-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <div class="acc-pending" id="acc-pending"></div>
     <a class="account-row tp-account-link" href="#" onclick="accountTfaOpen(); return false;">
       <span class="acc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.4-7 9.5-4.1-2.1-7-5.3-7-9.5V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="acc-lbl">雙因驗證</span>
       <span class="acc-st" id="acc-tfa-status">未開啟</span>
       <svg class="acc-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
+    <a class="account-row" href="#" onclick="accountChangeEmail(); return false;">
+      <span class="acc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="acc-lbl">更改綁定信箱</span>
+      <svg class="acc-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="acc-pending" id="acc-pending"></div>
   </div>
   <button class="account-logout-btn" onclick="accountLogout()">Logout</button>
   <button class="account-delete-btn">Delete Account</button>
@@ -8444,7 +8444,7 @@ function tpSyncAccountLink() {
   const inPortal = document.body.classList.contains('tp-portal');
   if (em) { em.textContent = inPortal ? tpAcctEmail() : 'asus123@gmail.com'; em.classList.remove('bad'); em.classList.toggle('idtxt', inPortal && tpPortalUnbound()); }
   // Figma：已綁定 → 信箱＋「更改綁定信箱」；尚未綁定 → ID＋橘色「! 帳號尚未認證」（點了先完成信箱綁定）
-  const row1 = document.querySelector('#account-panel .account-rows .account-row');
+  const row1 = document.querySelector('#account-panel .account-row[onclick*="accountChangeEmail"]');
   if (row1) {
     const ic = row1.querySelector('.acc-ic'), lb = row1.querySelector('.acc-lbl'), un = inPortal && tpPortalUnbound();
     if (!ic.dataset.orig) ic.dataset.orig = ic.innerHTML;
