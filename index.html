@@ -8059,12 +8059,12 @@ const TP_SCREENS = {
   },
   'rs-denied'() {
     const d = {
-      invalid:{ icon:'error', tone:'red', t:'驗證未通過', p:'登入已失效，請重新登入。', btn:['重新登入', "tpGo('rs-reauth')"] },
-      timeout:{ icon:'clock', tone:'amber', t:'雲端沒有回應', p:'請稍後再試。', btn:['再試一次', "tpGo('rs-code')"] },
+      invalid:{ icon:'error', tone:'red', p:'驗證未通過，登入已失效，請重新登入。', btn:['重新登入', "tpGo('rs-reauth')"] },
+      timeout:{ icon:'clock', tone:'amber', p:'雲端沒有回應，請稍後再試。', btn:['再試一次', "tpGo('rs-code')"] },
     }[tp.deny] || {};
-    return tpPage({ left:'close', onLeft:"tpGo('sec-home')", title:'密碼設定失敗', body:`
+    return tpPage({ left:'close', onLeft:"tpGo('sec-home')", title:'重設管理員密碼', body:`
       ${tpHero(d.icon, d.tone)}
-      <div class="tfa-h">${d.t}</div>
+      <div class="tfa-h">密碼變更失敗</div>
       ${tpRouterChip()}
       <div class="tfa-p">${d.p}</div>`,
       footer: tpBtn(d.btn[0], d.btn[1]) });
