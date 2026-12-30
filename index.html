@@ -8345,6 +8345,15 @@ const TP_SCREENS = {
 
   // ── 信箱連結驗證（Figma「修改綁定信箱」）──
   'eb-reauth'() { return tpReauth('重新登入帳號', '為了安全，請再輸入一次密碼。', 'tpPortalClose()'); },
+  // 雙因已開啟時改信箱：重新登入後，再輸入驗證器 6 碼（信箱是「拿不到驗證碼」時的復原管道，不能只靠密碼就換掉）
+  'eb-code'() {
+    return tpPage({ left:'close', onLeft:'tpPortalClose()', title:'更改綁定信箱', body:`
+      <div class="tfa-h">輸入驗證器 6 碼</div>
+      ${tpPhoneHintHtml()}
+      ${tpCodeBox('tp-code', tp.totpErr)}
+      <div class="tfa-err" id="tp-code-err">${tp.totpErr}</div>`,
+      footer: tpBtn('確認', 'tpEbCodeCheck()') });
+  },
   'eb-input'() {
     const acc = tp.mail.purpose === 'account';
     return tpPage({ left:'close', onLeft:'tpPortalClose()', title: tpMailTitle(), body:`
@@ -8532,11 +8541,11 @@ function tpFb(n) { return `<svg width="${n}" height="${n}" viewBox="0 0 24 24"><
 function tpProv(p, n) { return p === 'apple' ? tpApple(n) : p === 'facebook' ? tpFb(n) : tpG(n); }
 const tpGuest = () => !tpCond.loggedIn;
 const tpCheckIc = n => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="12" cy="12" r="12" fill="#34a853"/><path d="M6.5 12.4l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const TP_PHONE_SCREENS = ['qr', 'totp-confirm', 'mg-code', 'rs-code'];   // Portal：這些畫面要用手機（掃 QR／讀 6 碼），其餘隱藏
+const TP_PHONE_SCREENS = ['qr', 'totp-confirm', 'mg-code', 'rs-code', 'eb-code'];   // Portal：這些畫面要用手機（掃 QR／讀 6 碼），其餘隱藏
 function tpPhoneVis() {
   const st = document.getElementById('tfa-stage'); if (!st) return;
   // QR 頁：先選「有驗證器」手機才出現（tp.qrPhone），不然手機一開就是驗證器畫面，還要掃什麼
-  st.classList.toggle('phone-on', !!(tp && tp.origin === 'portal' && TP_PHONE_SCREENS.includes(tp.screen) && (tp.screen === 'qr' ? tp.qrPhone : ['mg-code', 'rs-code'].includes(tp.screen) ? tp.codePhone : true)));
+  st.classList.toggle('phone-on', !!(tp && tp.origin === 'portal' && TP_PHONE_SCREENS.includes(tp.screen) && (tp.screen === 'qr' ? tp.qrPhone : ['mg-code', 'rs-code', 'eb-code'].includes(tp.screen) ? tp.codePhone : true)));
   tfaLayout();
 }
 function tpSyncAccountLink() {
@@ -8638,9 +8647,9 @@ function tpGo(screen) {
   tpTimers.forEach(clearTimeout); tpTimers = []; tpStopChart();
   if (tp.screen && tp.screen !== screen) { tp.screenFrom = tp.screen; tp.codePhone = false; tp.enterFresh = true; } else tp.enterFresh = false;   // Portal：6 碼頁要按「取得驗證碼」手機才出現
   if (screen === 'qr' && tp.screen !== 'qr') { tp.qrAsked = false; tp.qrPhone = false; }   // 每次從別頁切回「加入驗證器」都重新問「有沒有驗證器」，手機先收起
-  if (['mg-code', 'rs-code'].includes(screen) && tp.origin === 'portal') tp.codePhone = true;   // 換發／關閉第 2 步：前一頁已按過「下一步」，直接看到 6 格輸入與手機（不再多一頁只有說明的畫面）
+  if (['mg-code', 'rs-code', 'eb-code'].includes(screen) && tp.origin === 'portal') tp.codePhone = true;   // 換發／關閉第 2 步：前一頁已按過「下一步」，直接看到 6 格輸入與手機（不再多一頁只有說明的畫面）
   tp.screen = screen;
-  if (!['totp-confirm', 'mg-code', 'rs-code'].includes(screen)) tp.totpErr = '';
+  if (!['totp-confirm', 'mg-code', 'rs-code', 'eb-code'].includes(screen)) tp.totpErr = '';
   tpCloseAuth(true);
   const html = TP_SCREENS[screen]();
   if (tp.origin === 'portal') {
@@ -8701,7 +8710,7 @@ function tpAfter(screen) {
     [700, 1500, 2300].forEach((ms, i) => tpLater(() => { if (tp.screen !== 'rs-connect') return; tp.connStep = i + 1; if (i === 2) tpGo('rs-form'); else tpRepaint(); }, ms));
   }
   if (screen === 'qr' && tp.origin === 'portal' && !tp.qrAsked && !tp.noAsk) { tp.qrAsked = true; tpLater(tpAutoAdd, 700); }   // Portal 進 QR 頁：DEMO 判斷「手機有沒有驗證器」
-  if (['mg-code', 'rs-code'].includes(screen) && tp.origin === 'portal' && !tp.totpErr && !(tpPlay && tpPlay.state === 'run')) tpLater(() => { if (tp.screen === screen) tpFetchCode(); }, 1400);   // 示範：6 碼自動填入（也可自己輸入）
+  if (['mg-code', 'rs-code', 'eb-code'].includes(screen) && tp.origin === 'portal' && !tp.totpErr && !(tpPlay && tpPlay.state === 'run')) tpLater(() => { if (tp.screen === screen) tpFetchCode(); }, 1400);   // 示範：6 碼自動填入（也可自己輸入）
   if (screen === 'totp-confirm' && tp.origin === 'portal' && tp.pending && !tp.pendingAdded && !(tpPlay && tpPlay.state === 'run')) tpLater(() => { if (tp.screen === 'totp-confirm') { const el = document.getElementById('tp-code-input'); if (el && !el.value) tpFetchCode(); } }, 1400);   // 沒掃 QR 直接按下一步：自己補上驗證器並帶入 6 碼，不卡流程
   if (screen === 'rs-verify') tpRunVerify();
   if (screen === 'login-wait') tpLater(() => { if (tp.screen === 'login-wait') tpGo('login-bind'); }, 1800);
@@ -8804,7 +8813,7 @@ function tpReauthSubmit() {
   const next = () => {
     tp.authAt = Date.now();
     if (scr === 'en-reauth') { if (tpCond.tfaOn || tpCond.alreadyOn) return tpGo('en-already'); if (tp.origin === 'portal' && tpPortalUnbound()) return tpGo('en-bind-first'); if (tpCond.hasEmail) return tpSendCode('enable'); return tpGo('em-input'); }
-    if (scr === 'eb-reauth') return tpGo('eb-input');
+    if (scr === 'eb-reauth') return tpGo('eb-code');   // 雙因已開啟：再驗證 6 碼才能改信箱
     if (scr === 'rs-reauth') return tpGo('rs-connect');
     if (scr === 'rc-reauth') return tpSendCode('recover');
   };
@@ -8816,6 +8825,14 @@ function tpEmailSubmit() {
   const v = tpVal('tp-email');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { document.getElementById('tp-email-err').textContent = '請輸入有效的 Email。'; return; }
   tp.emailDraft = v; tpSendCode('bind');
+}
+function tpEbCodeCheck() {   // 6 碼打錯：只顯示錯誤、不鎖定
+  const v = tpVal('tp-code-input');
+  if (v.length < 6) return tpErr('請輸入 6 位數驗證碼。');
+  const r = tpCheck(tp.secret || '', v);
+  if (!r.ok) return tpErr(r.used ? '這組 6 碼已用過，請等驗證器換下一組。' : '6 碼不正確或已過期（驗證器每 30 秒換一組），請輸入目前顯示的 6 碼。');
+  tp.used.push(r.key); tp.authAt = Date.now();
+  tpGo('eb-input');
 }
 function tpMgCheckCode() {
   const v = tpVal('tp-code-input');
@@ -9239,7 +9256,8 @@ const TP_PRESETS = [
   ['B4', '已開啟雙因 → 換發驗證器（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 雙因驗證（顯示「已開啟」）→ 管理驗證器 → 換發驗證器；已開啟就不會再要求開啟'],
   ['C', '重設密碼（Router App 區網）', 'app', { tfaOn:true }, () => tpGo('app-account'), '從 5_007（Account Management）開始 → 重設路由器管理員密碼'],
   ['C2', '重設密碼（Portal 經雲端）', 'portal', { tfaOn:true }, null, 'Portal：Site List 點路由器 → 右側面板 Settings → 重設路由器管理員密碼'],
-  ['G', '更改綁定信箱（Portal）', 'portal', {}, null, 'Portal：右上角 Account → 更改綁定信箱 → 填信箱 → 已寄出驗證信（OK 後 Portal 先關掉，Account 面板顯示「等待驗證」）→ 到信箱點連結 → 回 Portal 自動驗證（雙因已開啟時要先重新登入）→ 成功後（雙因還沒開時）可選「前往開啟雙因驗證」'],
+  ['G', '更改綁定信箱（Portal）', 'portal', {}, null, 'Portal：右上角 Account → 更改綁定信箱 → 填信箱 → 已寄出驗證信（OK 後 Portal 先關掉，Account 面板顯示「等待驗證」）→ 到信箱點連結 → 回 Portal 自動驗證 → 成功後（雙因還沒開時）可選「前往開啟雙因驗證」（雙因已開啟的版本看 G3）'],
+  ['G3', '雙因已開啟 → 更改綁定信箱（Portal）', 'portal', { tfaOn:true }, null, 'Portal：右上角 Account → 更改綁定信箱 → 重新登入 → 輸入驗證器 6 碼（打錯只顯示錯誤、不鎖定）→ 填新信箱 → 已寄出驗證信 → 到信箱點連結 → 成功；原信箱會收到通知信'],
   ['G2', '帳號尚未認證 → 綁定信箱（Portal）', 'portal', { emailBad:true }, null, 'Portal：右上角 Account 顯示 ID＋橘色「帳號尚未認證」→ 點進去 →「驗證您的帳號」綁定電子郵件（填信箱 → 已寄出驗證信 → Account 面板顯示「等待驗證」→ 到信箱點連結，回 Portal 自動驗證）→ 成功後可選「前往開啟雙因驗證」，也可選「完成，先不開啟」回到 Account'],
   ['C3', '重設密碼，但未開啟雙因', 'app', {}, null, TP_PATH_APP + ' → 重設路由器管理員密碼'],
   ['D1', '6 碼錯誤（code_invalid）', 'app', { tfaOn:true, result:'code_invalid' }, null, TP_PATH_APP + ' → 重設路由器管理員密碼 → 輸入 6 碼'],
@@ -9265,7 +9283,7 @@ function tpApplyPreset(i) {
   tpCond = Object.assign({}, TP_COND_DEFAULT, cond);
   tpStart(origin);
   if (after) after();
-  if (!['G', 'G2'].includes(key)) tpPortalPromptLater();   // G／G2 是從 Account 直接示範「更改綁定信箱／帳號尚未認證」，不先跳開雙因提示
+  if (!['G', 'G2', 'G3'].includes(key)) tpPortalPromptLater();   // G／G2 是從 Account 直接示範「更改綁定信箱／帳號尚未認證」，不先跳開雙因提示
   tpPlayStart(key);
 }
 // ── 異常情境：從首頁自動跑到分岔點停下來 ──────────────────────────────────────
@@ -9277,6 +9295,7 @@ const TP_FORK_SHORT = {
 };
 const TP_FORK_LONG = {
   G:'已從右上角 Account 點進「更改綁定信箱」，停在填信箱的視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。（雙因已開啟時會先要求重新登入）',
+  G3:'已從右上角 Account 點進「更改綁定信箱」，停在「重新登入帳號」（雙因已開啟，所以要先重新登入、再輸入驗證器 6 碼，才能填新信箱）。之後可自己往下操作。',
   G2:'已從右上角 Account 點進橘色「帳號尚未認證」，停在「驗證您的帳號」視窗。之後輸入信箱、寄送驗證信、點信裡連結，可自己往下操作。',
   B4:'已從右上角 Account 點進「雙因驗證」（顯示已開啟），停在「管理驗證器」：已經開啟就不再要求開啟，要換手機或換驗證器請點「換發驗證器」。',
   C2:'已從 Site List 右側面板 Settings 點進「重設路由器管理員密碼」，停在「重新登入帳號」。之後輸入密碼、設新密碼、輸入 6 碼，可自己往下操作。',
@@ -9392,6 +9411,7 @@ function tpPlaySteps(key) {
     D1: [...preR, ...reset('wrong')],
     D4: [...preR, ...reset('right')],
     G:  [...acctPre, { cap:'點「更改綁定信箱」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn(tpCond.tfaOn ? 'eb-reauth' : 'eb-input') }],
+    G3: [...acctPre, { cap:'點「更改綁定信箱」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn('eb-reauth') }],
     G2: [...acctPre, { cap:'點「帳號尚未認證」', tap:'#account-panel .account-row[onclick*="accountChangeEmail"]', until:tpOn('eb-input') }],
     B4: [...pre],   // Account → 雙因驗證（已開啟）→ 管理驗證器
     C2: app ? [] : portalRs(tpOn('rs-reauth')),   // Site List 點路由器 → Settings → 點「重設路由器管理員密碼」，停在重新登入頁
@@ -9576,6 +9596,7 @@ const TP_PAGES = [
   ['5_056', 'done-recover', '已換發新的驗證器（不設等待期），換發通知信已寄出', () => tpJump({ tfaOn:true }, 'app', () => { tp.flow = 'recover'; tpGo('done'); })],
   ['5_074', 'portal-prompt', 'Portal：進入時先問要不要開啟雙因驗證（立即設定／稍後再說）', () => tpJump({}, 'portal', () => tpGo('portal-prompt'))],
   ['5_071', 'qr@p', 'Portal：加入驗證器（相機掃 QR 碼，掃不到才展開金鑰；掃描時手機才從右邊出現，選「有驗證器」會自動演示掃描、開啟驗證器、帶入 6 碼）', () => tpJump({ tfaOn:false }, 'portal', () => { tp.flow = 'enable'; tp.action = 'reissue'; tp.email = TP_EMAIL; tpGenPending(); tpGo('qr'); })],
+  ['5_092', 'eb-code', 'Portal：更改綁定信箱前輸入驗證器 6 碼（雙因已開啟才需要；打錯只顯示錯誤、不鎖定）', () => tpJump({ tfaOn:true }, 'portal', () => { tp.mail = { purpose:'account', draft:'', res:'ok', old:TP_EMAIL }; tpGo('eb-code'); })],
   ['5_076', 'eb-reauth', 'Portal：更改綁定信箱前重新登入（雙因已開啟才需要）', () => tpJump({ tfaOn:true }, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-reauth'); })],
   ['5_077', 'eb-input-bind', 'Portal：Account 點「帳號尚未認證」→「驗證您的帳號」綁定電子郵件，填信箱（Figma「Verify your Account」）', () => tpJump({ emailBad:true }, 'portal', () => { tp.mail = { purpose:'bind', draft:'', res:'ok', old:TP_BAD_EMAIL }; tpGo('eb-input'); })],
   ['5_086', 'en-bind-first', 'Portal：帳號尚未綁定信箱就按開啟雙因驗證 → 先擋下來，請先完成信箱綁定（綁定與雙因是兩件事）', () => tpJump({ emailBad:true }, 'portal', () => tpGo('en-bind-first'))],
