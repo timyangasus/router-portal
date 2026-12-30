@@ -369,18 +369,10 @@ body {
 }
 .settings-row-text { flex: 1; min-width: 0; }
 .settings-row-title { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #1a1a1a; }
-.settings-row-info-btn {
-  border: none; background: none; padding: 0; cursor: pointer;
-  display: flex; align-items: center; flex-shrink: 0;
-}
 .settings-row-desc { font-size: 12px; color: #888; margin-top: 2px; }
 .settings-row-chevron { color: #999; flex-shrink: 0; }
 .settings-row-danger .settings-row-title { color: #D93025; }
 .settings-row-danger .settings-row-icon { background: #FDECEA; }
-.settings-row-disabled { cursor: default; }
-.settings-row-disabled:hover { background: none; }
-.settings-row-disabled .settings-row-icon { background: #f0f0f0; }
-.settings-row-disabled .settings-row-title { color: #888; }
 .settings-placeholder { font-size: 13px; color: #888; padding: 4px 2px; }
 
 /* ── Floor Planner (renders inside .content like every other main-flow page) ── */
@@ -1727,12 +1719,6 @@ body {
   white-space: nowrap;
 }
 .cant-signin-card-btn:hover { background: #0D47A1; }
-/* 「取消」文字連結（Settings 連結 ASUS VIP 帳號時，登入表單用） */
-.account-link-intro-skip-link {
-  border: none; background: none; color: #888; font-size: 13px;
-  text-decoration: underline; cursor: pointer; padding: 0;
-}
-.account-link-intro-skip-link:hover { color: #555; }
 .signin-divider {
   display: flex; align-items: center; gap: 12px;
   margin: 20px 0; color: #bbb; font-size: 12px;
@@ -1826,16 +1812,6 @@ body {
 .account-delete-btn { display:block;margin:0 auto 18px;padding:4px 10px;background:none;border:none;cursor:pointer;font-size:12px;color:#aaa; }
 .account-delete-btn:hover { color:#d32f2f; }
 
-/* Account & device migration popup */
-.account-migration-divider { font-size:12px; color:#888; margin:18px 0 14px; }
-.account-migration-providers { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-.account-migration-provider-btn {
-  width:48px; height:48px; border-radius:50%; border:none;
-  background:#f0f0f0; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  transition:opacity 0.12s, transform 0.1s;
-}
-.account-migration-provider-btn:hover { opacity:0.85; transform:scale(1.05); }
 .pin-binding-icon-circle-success { background:#E6F4EA; }
 
 
@@ -2207,12 +2183,6 @@ body {
 
       <button class="signin-btn" onclick="doSignin()">Sign in</button>
 
-      <!-- Only shown when this form was reached from Settings > Accounts'
-           "連結 ASUS VIP 帳號" row (see goLinkAsusVipFromSettings()) -- the
-           fresh sign-in path has nowhere meaningful to "cancel" back to. -->
-      <div id="signin-asus-cancel-row" style="text-align:center;margin-top:16px;display:none;">
-        <button class="account-link-intro-skip-link" onclick="cancelLinkAsusVipFromSettings()">取消</button>
-      </div>
     </div>
 
     <!-- Alternate top-level sign-in layout -- demo-only A/B comparison against
@@ -3575,21 +3545,6 @@ body {
       <div id="settings-category-account" style="display:none;">
         <div class="settings-body-title">Accounts</div>
         <div class="settings-group">
-          <div class="settings-row" id="account-migration-settings-row" onclick="openAccountMigrationPopup()">
-            <div class="settings-row-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#1565C0"/></svg>
-            </div>
-            <div class="settings-row-text">
-              <div class="settings-row-title" id="account-migration-settings-title">
-                <span id="account-migration-settings-title-text">連結第三方帳號</span>
-                <button class="settings-row-info-btn" id="account-migration-settings-info-btn" onclick="event.stopPropagation(); openAccountLinkInfoPopup();" title="說明" aria-label="說明">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#999" stroke-width="1.6"/><path d="M12 11v5" stroke="#999" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="8" r="0.9" fill="#999"/></svg>
-                </button>
-              </div>
-              <div class="settings-row-desc" id="account-migration-settings-desc">將第三方帳號與目前的 ASUS VIP 帳號連結，共用路由器清單與管理權限</div>
-            </div>
-            <svg class="settings-row-chevron" id="account-migration-settings-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
           <div class="settings-row" onclick="return false;">
             <div class="settings-row-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#1565C0" stroke-width="1.8"/><polyline points="22,6 12,13 2,6" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -3895,75 +3850,6 @@ body {
   </div>
 </div>
 
-<!-- Settings > Accounts "連結第三方帳號" info popup -- plain-language explainer,
-     outcome-focused only. -->
-<div class="pin-binding-overlay" id="account-link-info-overlay">
-  <div class="pin-binding-dialog" style="width:380px;">
-    <button class="pin-binding-close" onclick="closeAccountLinkInfoPopup()">&times;</button>
-    <div class="pin-binding-text" style="margin-bottom:0; text-align:left;">
-      如果您以前使用 Google、Apple 等第三方帳號登入過 ASUS Router App，並用它管理路由器，您可以將帳號連結到當前的 ASUS VIP 帳號。連結後，原先於第三方帳號管理的路由器會直接出現在 ASUS VIP 帳號的管理清單中。以後只要登入 ASUS VIP，就能管理全部裝置，不需再切換帳號。
-    </div>
-  </div>
-</div>
-
-<!-- Account & device migration: step 1, provider picker -->
-<div class="pin-binding-overlay" id="account-migration-overlay">
-  <div class="pin-binding-dialog" style="width:400px;">
-    <button class="pin-binding-close" onclick="closeAccountMigrationPopup()">&times;</button>
-    <div class="pin-binding-icons">
-      <span class="pin-binding-icon-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#1565C0"/></svg></span>
-    </div>
-    <div class="pin-binding-text" style="font-weight:700;font-size:16px;color:#1a1a1a;">連結第三方帳號</div>
-    <div class="pin-binding-text">如果您過去曾使用 Google、Apple 或 Facebook 等第三方帳號登入 ASUS Router App 並管理路由器，可以將該帳號與目前的 ASUS VIP 帳號連結。連結後，兩個帳號將共用相同的路由器清單與管理權限。<br><br><b>請注意：</b>一組 ASUS VIP 帳號僅能連結一組第三方帳號，且連結後無法變更連結對象。</div>
-    <div class="account-migration-divider">選擇要連結的帳號</div>
-    <div class="account-migration-providers">
-      <button class="account-migration-provider-btn" onclick="startAccountMigration('Google')" title="Google">
-        <img src="https://www.google.com/favicon.ico" alt="Google" style="width:28px;height:28px;border-radius:50%;">
-      </button>
-      <button class="account-migration-provider-btn" onclick="startAccountMigration('Facebook')" title="Facebook" style="background:#1877F2;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      </button>
-      <button class="account-migration-provider-btn" onclick="startAccountMigration('Apple')" title="Apple" style="background:#000;">
-        <svg width="26" height="26" viewBox="0 0 814 1000" fill="white"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 67.4 0 123.5 44.3 165.9 44.3 40.8 0 104.8-46.3 181.2-46.3zm-190.5-123.9c30.5-36.2 52-86.5 52-136.8 0-6.9-.6-13.9-1.9-19.5-49.4 1.9-108.2 33.1-143.6 75.5-27.6 31.8-54.5 81.5-54.5 133.1 0 7.5 1.3 15 1.9 17.5 3.2.6 8.4 1.3 13.6 1.3 44.9 0 100.5-29.2 132.5-70.1z"/></svg>
-      </button>
-      <button class="account-migration-provider-btn" onclick="startAccountMigration('WeChat')" title="WeChat" style="background:#07C160;">
-        <svg width="28" height="28" viewBox="0 0 100 100" fill="white"><path d="M38.5 18C21 18 7 29.9 7 44.7c0 8.4 4.5 15.9 11.5 20.9L15.6 74l9.9-5.5c3.6 1 7.4 1.5 11.3 1.5h1.5c-.2-1.1-.3-2.2-.3-3.4 0-13.4 12.4-24.2 27.7-24.2.9 0 1.7 0 2.6.1C65.6 28.3 53.4 18 38.5 18zm-9.3 12.5c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4zm19.8 0c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4zM65.7 46.6c-13.2 0-23.8 9.2-23.8 20.5s10.7 20.5 23.8 20.5c3.2 0 6.2-.5 9-1.5l8.3 4.7-2.8-8.7c6-4.4 9.8-10.9 9.8-18-.1-11.3-10.7-20.5-24.3-20.5zm-8.5 10.5c1.9 0 3.4 1.5 3.4 3.4s-1.5 3.4-3.4 3.4-3.4-1.5-3.4-3.4 1.5-3.4 3.4-3.4zm17.1 0c1.9 0 3.4 1.5 3.4 3.4s-1.5 3.4-3.4 3.4-3.4-1.5-3.4-3.4 1.5-3.4 3.4-3.4z"/></svg>
-      </button>
-      <button class="account-migration-provider-btn" onclick="startAccountMigration('QQ')" title="QQ" style="background:#12B7F5;">
-        <span style="color:#fff;font-size:20px;font-weight:700;font-family:inherit;">Q</span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- Account & device migration: step 2, signing in to the third-party provider -->
-<div class="pin-binding-overlay" id="account-migration-loading-overlay">
-  <div class="pin-binding-dialog">
-    <div class="pin-binding-spinner"></div>
-    <div class="pin-binding-text" id="account-migration-loading-text" style="margin-bottom:0;">登入中...</div>
-  </div>
-</div>
-
-<!-- Account & device migration: step 3, verified -->
-<div class="pin-binding-overlay" id="account-migration-verified-overlay">
-  <div class="pin-binding-dialog">
-    <div class="pin-binding-icons">
-      <span class="pin-binding-icon-circle pin-binding-icon-circle-success"><svg width="20" height="20" viewBox="0 -960 960 960"><path fill="#188038" d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span>
-    </div>
-    <div class="pin-binding-text" style="margin-bottom:0;">驗證成功</div>
-  </div>
-</div>
-
-<!-- Account & device migration: step 4, device found -->
-<div class="pin-binding-overlay" id="account-migration-found-overlay">
-  <div class="pin-binding-dialog">
-    <div class="pin-binding-icons">
-      <span class="pin-binding-icon-circle"><svg width="20" height="20" viewBox="0 -960 960 960"><path fill="#1565C0" d="M160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h640q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H160v480Z"/></svg></span>
-    </div>
-    <div class="pin-binding-text" style="font-weight:700;color:#1a1a1a;margin-bottom:4px;">找到 1 台裝置</div>
-    <div class="pin-binding-text" id="account-migration-found-device" style="margin-bottom:0;">ExpertWiFi_EBR63</div>
-  </div>
-</div>
 
     <!-- ── Site Detail Panel (slide-out shown when a Site List row is clicked) ── -->
     <div class="site-detail-overlay" id="site-detail-overlay" onclick="closeSiteDetail()"></div>
@@ -5159,7 +5045,6 @@ function settingsShowCategory(category) {
   document.getElementById('settings-nav-account').classList.toggle('active', category === 'account');
   document.getElementById('settings-category-system').style.display = category === 'system' ? 'block' : 'none';
   document.getElementById('settings-category-account').style.display = category === 'account' ? 'block' : 'none';
-  if (category === 'account') renderAccountLinkSettingsRow();
 }
 
 // Entry point from the top-right Account panel's "帳號設定" link -- lands on
@@ -6282,9 +6167,6 @@ function goSigninAsus() {
   document.getElementById('view-signin-classic').classList.remove('active');
   document.getElementById('view-pincode-signup').classList.remove('active');
   document.getElementById('view-signin-asus').classList.add('active');
-  // Only makes sense when linking ASUS VIP from Settings, giving that flow an
-  // escape hatch back -- a fresh sign-in has nowhere meaningful to cancel to.
-  document.getElementById('signin-asus-cancel-row').style.display = linkingAsusFromSettings ? 'block' : 'none';
   markCurrentPage('view:signin-asus');
 }
 
@@ -6751,154 +6633,8 @@ function closeAccountPanel() {
   document.getElementById('account-overlay').classList.remove('show');
 }
 
-// ── Account & device migration (Settings > Accounts > 連結第三方帳號) ─────────
-// The demo's only importable device is the offline site-row-5 (ExpertWiFi_EBR63,
-// already in the table as "not yet managed by this account") -- confirming import
-// just flips that row to online rather than fabricating a wholly new row.
-const ACCOUNT_MIGRATION_DEVICE = 'ExpertWiFi_EBR63';
-const ACCOUNT_MIGRATION_EMAILS = {
-  Google: 'asus1234@gmail.com', Facebook: 'asus1234@facebook.com', Apple: 'asus1234@icloud.com',
-  WeChat: 'asus1234@wechat.com', QQ: 'asus1234@qq.com',
-};
-let accountMigrationProvider = '';
-// Once true, this ASUS VIP account has used up its one allowed third-party
-// link -- the intro prompt never reappears and the Settings entry point
-// becomes a read-only "already linked" row (see renderAccountLinkSettingsRow).
-let accountLinked = false;
-let accountLinkedProvider = '';
-let accountLinkedEmail = '';
-// Which method the current demo session actually signed in with -- 'ASUS'
-// (the VIP email/password form) or a provider name (Google/Facebook/Apple/
-// WeChat) chosen directly on 1_012. Drives which direction Settings >
-// Accounts offers to link (see renderAccountLinkSettingsRow()).
-let signedInProvider = 'ASUS';
-// True while Settings > Accounts' "連結 ASUS VIP 帳號" row has sent the user
-// to view-signin-asus to link the OTHER direction (signed in via a
-// third-party method, now adding real ASUS VIP credentials) -- tells
-// doSignin() to complete the link instead of running the fresh-signin path,
-// and tells goSigninAsus() whether to show the "取消" escape hatch.
-let linkingAsusFromSettings = false;
-
-function goLinkAsusVipFromSettings() {
-  linkingAsusFromSettings = true;
-  document.getElementById('page-login').classList.remove('hidden');
-  goSigninAsus();
-}
-function cancelLinkAsusVipFromSettings() {
-  linkingAsusFromSettings = false;
-  document.getElementById('page-login').classList.add('hidden');
-}
-function completeAsusVipLinkFromSettings() {
-  linkingAsusFromSettings = false;
-  document.getElementById('page-login').classList.add('hidden');
-  accountLinked = true;
-  accountLinkedProvider = 'ASUS VIP';
-  accountLinkedEmail = document.getElementById('login-email').value;
-  renderAccountLinkSettingsRow();
-  showToast('已連結 ASUS VIP 帳號：' + accountLinkedEmail + '！兩邊帳號將共用路由器清單與管理權限');
-}
-
-// Reflects accountLinked in the Settings > Accounts row: clickable "go link"
-// action before, read-only "already linked" status after (one link per VIP
-// account, no unlink/relink -- see confirmAccountMigration()).
-function renderAccountLinkSettingsRow() {
-  const row = document.getElementById('account-migration-settings-row');
-  if (!row) return;
-  const signedInViaAsus = signedInProvider === 'ASUS';
-  if (accountLinked) {
-    row.onclick = null;
-    row.classList.add('settings-row-disabled');
-    const label = signedInViaAsus ? '已連結第三方帳號：' : '已連結 ASUS VIP 帳號：';
-    document.getElementById('account-migration-settings-title-text').textContent = label + accountLinkedEmail;
-    document.getElementById('account-migration-settings-desc').textContent = '您將可共享此帳號下的路由器清單與管理權限';
-    document.getElementById('account-migration-settings-chevron').style.display = 'none';
-    document.getElementById('account-migration-settings-info-btn').style.display = 'none';
-  } else if (signedInViaAsus) {
-    row.onclick = openAccountMigrationPopup;
-    row.classList.remove('settings-row-disabled');
-    document.getElementById('account-migration-settings-title-text').textContent = '連結第三方帳號';
-    document.getElementById('account-migration-settings-desc').textContent = '將第三方帳號與目前的 ASUS VIP 帳號連結，共用路由器清單與管理權限';
-    document.getElementById('account-migration-settings-chevron').style.display = '';
-    document.getElementById('account-migration-settings-info-btn').style.display = '';
-  } else {
-    // Signed in via a third-party method directly -- offer the reverse
-    // direction: add real ASUS VIP credentials to link to.
-    row.onclick = goLinkAsusVipFromSettings;
-    row.classList.remove('settings-row-disabled');
-    document.getElementById('account-migration-settings-title-text').textContent = '連結 ASUS VIP 帳號';
-    document.getElementById('account-migration-settings-desc').textContent = '將此帳號與一組 ASUS VIP 帳號連結，共用路由器清單與管理權限';
-    document.getElementById('account-migration-settings-chevron').style.display = '';
-    document.getElementById('account-migration-settings-info-btn').style.display = '';
-  }
-}
-function openAccountLinkInfoPopup() {
-  document.getElementById('account-link-info-overlay').classList.add('show');
-}
-function closeAccountLinkInfoPopup() {
-  document.getElementById('account-link-info-overlay').classList.remove('show');
-}
-
-function openAccountMigrationPopup() {
-  if (accountLinked) return; // one link per VIP account -- already used
-  closeAccountPanel();
-  document.getElementById('account-migration-overlay').classList.add('show');
-}
-function closeAccountMigrationPopup() {
-  ['account-migration-overlay', 'account-migration-loading-overlay', 'account-migration-verified-overlay',
-   'account-migration-found-overlay'].forEach(id =>
-    document.getElementById(id).classList.remove('show'));
-}
-
-function startAccountMigration(provider) {
-  accountMigrationProvider = provider;
-  document.getElementById('account-migration-overlay').classList.remove('show');
-  document.getElementById('account-migration-loading-text').textContent = '登入 ' + provider + '...';
-  document.getElementById('account-migration-loading-overlay').classList.add('show');
-  setTimeout(() => {
-    document.getElementById('account-migration-loading-overlay').classList.remove('show');
-    document.getElementById('account-migration-verified-overlay').classList.add('show');
-    setTimeout(() => {
-      document.getElementById('account-migration-verified-overlay').classList.remove('show');
-      document.getElementById('account-migration-found-device').textContent = ACCOUNT_MIGRATION_DEVICE;
-      document.getElementById('account-migration-found-overlay').classList.add('show');
-      setTimeout(() => {
-        document.getElementById('account-migration-found-overlay').classList.remove('show');
-        confirmAccountMigration();
-      }, 1300);
-    }, 1000);
-  }, 1300);
-}
-
-function confirmAccountMigration() {
-  activateImportedDevice();
-  accountLinked = true;
-  accountLinkedProvider = accountMigrationProvider;
-  accountLinkedEmail = ACCOUNT_MIGRATION_EMAILS[accountMigrationProvider] || accountMigrationProvider;
-  renderAccountLinkSettingsRow();
-  showToast('已連結 ' + accountLinkedEmail + '！原本由該帳號管理的「' + ACCOUNT_MIGRATION_DEVICE + '」已併入您的路由器清單，兩邊帳號將共用此清單與管理權限');
-}
-
-function activateImportedDevice() {
-  const row = document.getElementById('site-row-5');
-  if (!row.classList.contains('offline-row')) return; // already imported -- idempotent
-  row.classList.remove('offline-row');
-  document.getElementById('site-row-5-dot').style.background = '#18CD00';
-  document.getElementById('site-row-5-name').style.color = '';
-  document.getElementById('site-row-5-uptime').textContent = '2m';
-  document.getElementById('site-row-5-devices').innerHTML = 'Total: 7 / Offline: 0';
-  document.getElementById('site-row-5-health').style.background = '#18CD00';
-  document.getElementById('site-row-5-wan').textContent = '1';
-  document.getElementById('site-row-5-wifi').textContent = '4';
-  document.getElementById('site-row-5-wired').textContent = '2';
-  document.getElementById('site-row-5-guests').textContent = '2';
-  document.getElementById('site-row-5-isp').textContent = 'Xfinity';
-}
 
 function doSignin() {
-  if (linkingAsusFromSettings) {
-    completeAsusVipLinkFromSettings();
-    return;
-  }
   if (fpAppSigninPending) {
     fpAppSigninPending = false;
     fpAppCompleteLink();
@@ -6923,18 +6659,13 @@ function doSignin() {
     openCreateRouterCredentialsForm();
     return;
   }
-  signedInProvider = 'ASUS';
   document.getElementById('page-login').classList.add('hidden');
   goPage('sitelist');
 }
 
 // Signing in via a method OTHER than ASUS VIP (1_012's Google/Facebook/Apple/
-// WeChat icons) -- demo-only loading transition, no account-link intro
-// afterwards (that prompt is ASUS-VIP-specific; see doSignin()). Settings >
-// Accounts instead offers the reverse "連結 ASUS VIP 帳號" entry point --
-// see renderAccountLinkSettingsRow().
+// WeChat icons) -- demo-only loading transition.
 function doThirdPartySignin(provider, addedDeviceToast) {
-  signedInProvider = provider;
   document.getElementById('signup-complete-loading-overlay').classList.add('show');
   setTimeout(() => {
     document.getElementById('signup-complete-loading-overlay').classList.remove('show');
