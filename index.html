@@ -7843,9 +7843,9 @@ body.tp-portal .account-email { margin-bottom:0; }
 const TP_EMAIL = 'asus123@gmail.com';
 const TP_EMAIL_MASK = 'as****@gmail.com';
 const TP_ROUTERS = [
-  { name:'ZenWiFi BT10', mac:'A1:5C:7E' },
-  { name:'GT-AXE16000_Main', mac:'3F:20:B8' },
-  { name:'ZenWiFi BT8', mac:'9D:44:02' },
+  { name:'ZenWiFi BT10', mac:'04:42:1A:A1:5C:7E' },
+  { name:'GT-AXE16000_Main', mac:'04:42:1A:3F:20:B8' },
+  { name:'ZenWiFi BT8', mac:'04:42:1A:9D:44:02' },
 ];
 const TP_COND_DEFAULT = { alreadyOn:false, loggedIn:true, provider:'google', hasEmail:true, emailBad:false, tfaOn:false, loginOk:true, result:'auto' };
 const TP_COND_OPTIONS = {
@@ -7982,7 +7982,7 @@ function tpFillCode(code) {
 }
 function tpErr(m) { tp.totpErr = m; const e = document.getElementById('tp-code-err'); if (e) e.textContent = m; const c = document.getElementById('tp-code'); if (c) c.classList.add('err'); }
 function tpRouter() { return tp.routerCustom || TP_ROUTERS[tp.router]; }
-function tpRouterChip() { const r = tpRouter(); return `<div class="tfa-device" style="margin-top:2px;"><img src="${TFA_IMG}" alt=""><div><div class="tfa-device-name">${tpEsc(r.name)}</div><div class="tfa-device-sub">MAC 後 6 碼 ${r.mac}</div></div></div>`; }
+function tpRouterChip() { const r = tpRouter(); return `<div class="tfa-device" style="margin-top:2px;"><img src="${TFA_IMG}" alt=""><div><div class="tfa-device-name">${tpEsc(r.name)}</div><div class="tfa-device-sub">MAC ${r.mac}</div></div></div>`; }
 
 // ── 畫面 ────────────────────────────────────────────────────────────────────
 const TP_SCREENS = {
@@ -8324,12 +8324,11 @@ const TP_SCREENS = {
       invalid:{ icon:'error', tone:'red', t:'驗證未通過', p:'登入已失效，請重新登入。', btn:['重新登入', "tpGo('rs-reauth')"] },
       timeout:{ icon:'clock', tone:'amber', t:'雲端沒有回應', p:'請稍後再試。', btn:['再試一次', "tpGo('rs-code')"] },
     }[tp.deny] || {};
-    return tpPage({ left:'close', onLeft:"tpGo('sec-home')", title:'重設失敗', body:`
+    return tpPage({ left:'close', onLeft:"tpGo('sec-home')", title:'密碼設定失敗', body:`
       ${tpHero(d.icon, d.tone)}
       <div class="tfa-h">${d.t}</div>
       ${tpRouterChip()}
-      <div class="tfa-p">${d.p}</div>
-      <div class="tfa-info">路由器的管理員密碼<b>沒有變更</b>。</div>`,
+      <div class="tfa-p">${d.p}</div>`,
       footer: tpBtn(d.btn[0], d.btn[1]) });
   },
 
@@ -8744,7 +8743,7 @@ function tpRsFromSiteDetail() {
     tpCond.tfaOn = true; tp.secret = tp.secret || tpMakeSecret(); tp.authAdded = true;   // 手機驗證器裡要有這個帳號的密鑰，6 碼才算得出來
     tpRenderPhone(); tpRenderControls();
   }
-  tp.routerCustom = { name, mac: mac.split(':').slice(-3).join(':') };
+  tp.routerCustom = { name, mac };   // MAC 顯示完整
   tpRsStart();
 }
 function siteDetailAct(a) {
