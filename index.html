@@ -7548,9 +7548,9 @@ body.tp-portal #tp-auth-decision, body.tp-portal #tp-dec { right:20px; bottom:20
 .account-email.idtxt { word-break:break-all; }
 .account-row.warn .acc-ic, .account-row.warn .acc-lbl { color:#e8730c; }
 /* 信箱示範視窗：使用者自己的收件匣，獨立於 Portal（寄出後 Portal 對話框先關掉，點信裡的連結才回 Portal 自動驗證） */
-#tp-mailwin { display:none; position:fixed; top:32px; left:var(--tfa-dock-w,0px); bottom:0; right:0; z-index:7050; background:rgba(0,0,0,.45); align-items:center; justify-content:center; font-family:Roboto,'Segoe UI',system-ui,sans-serif; }
+#tp-mailwin { display:none; position:fixed; top:32px; left:var(--tfa-dock-w,0px); bottom:0; right:0; z-index:7050; background:none; pointer-events:none; align-items:flex-start; justify-content:flex-start; padding:16px; font-family:Roboto,'Segoe UI',system-ui,sans-serif; }
 #tp-mailwin.show { display:flex; }
-.tp-mw { width:640px; max-width:calc(100% - 40px); background:#fff; border-radius:12px; box-shadow:0 20px 56px rgba(0,0,0,.38); overflow:hidden; animation:tp-done-pop .28s ease-out; }
+.tp-mw { pointer-events:auto; width:560px; max-width:calc(100% - 32px); background:#fff; border-radius:12px; box-shadow:0 0 0 1px rgba(0,0,0,.12), 0 12px 36px rgba(0,0,0,.3); overflow:hidden; animation:tp-done-pop .28s ease-out; }
 .tp-mw-bar { display:flex; align-items:center; gap:7px; padding:10px 14px; background:#eef0f3; border-bottom:1px solid #dde1e7; font-size:12.5px; color:#5f6368; }
 .tp-mw-bar i { width:11px; height:11px; border-radius:50%; background:#c9ccd1; display:inline-block; }
 .tp-mw-bar span { flex:1; text-align:center; margin-right:40px; }
