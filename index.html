@@ -4329,8 +4329,8 @@ registerPage('1_015', 'Google 登入 1：選擇帳戶', 'signin', function () { 
 registerPage('1_016', 'Google 登入 2：授權', 'signin', function () { oauthOpen('Google', 2, false); }, 'oauth:Google:2',
   '點 Google 圖示後的第三方登入示範視窗（第 2 步）：授權（ASUS Router Portal 想要存取你的 Google 帳戶）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
 
-registerPage('1_017', 'Facebook 登入 1：以 tim yang 的身分繼續', 'signin', function () { oauthOpen('Facebook', 1, false); }, 'oauth:Facebook:1',
-  '點 Facebook 圖示後的第三方登入示範視窗（第 1 步）：以 tim yang 的身分繼續；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
+registerPage('1_017', 'Facebook 登入 1：以 asus123 的身分繼續', 'signin', function () { oauthOpen('Facebook', 1, false); }, 'oauth:Facebook:1',
+  '點 Facebook 圖示後的第三方登入示範視窗（第 1 步）：以 asus123 的身分繼續；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
 
 registerPage('1_018', 'Facebook 登入 2：授權', 'signin', function () { oauthOpen('Facebook', 2, false); }, 'oauth:Facebook:2',
   '點 Facebook 圖示後的第三方登入示範視窗（第 2 步）：授權（將收到公開個人檔案與電子郵件）；之後轉圈圈進 Sites 列表（2_020）。只選帳號、不收帳密');
@@ -6750,7 +6750,7 @@ function doSignin() {
 // WeChat icons) -- demo-only loading transition.
 
 // ── 第三方登入示範：每個方式 2 個畫面（選帳號／授權），最後轉圈圈進主畫面（doThirdPartySignin） ──
-const OAUTH_ACC = { name:'tim yang', email:'asus123@gmail.com', icloud:'asus123@icloud.com', relay:'k7x2m9q4tp@privaterelay.appleid.com' };
+const OAUTH_ACC = { name:'asus123', email:'asus123@gmail.com', icloud:'asus123@icloud.com', relay:'k7x2m9q4tp@privaterelay.appleid.com' };
 const OAUTH_META = {
   Google:   { host:'accounts.google.com',   color:'#1a73e8', pages:['1_015', '1_016'] },
   Facebook: { host:'www.facebook.com',      color:'#1877F2', pages:['1_017', '1_018'] },
@@ -6776,15 +6776,15 @@ function oauthBodyHtml() {
   const { p, step } = oauth, c = OAUTH_META[p].color, A = OAUTH_ACC;
   const btns = (pri, sec) => `<div class="oa-btns">${sec ? `<button class="oa-btn sec" onclick="oauthClose()">${sec}</button>` : ''}<button class="oa-btn pri" style="background:${c}" onclick="oauthNext()">${pri}</button></div>`;
   if (p === 'Google' && step === 1) return `${OA_LOGO.Google}<div class="oa-h">選擇帳戶</div><div class="oa-sub">繼續使用「ASUS Router Portal」</div>
-    <div class="oa-acc" onclick="oauthNext()">${oaAv('T')}<div><b>${A.name}</b><span>${A.email}</span></div></div>
+    <div class="oa-acc" onclick="oauthNext()">${oaAv('A')}<div><b>${A.name}</b><span>${A.email}</span></div></div>
     <div class="oa-acc" style="cursor:default;opacity:.55">${oaAv('+', '#e8eaed')}<div><b style="color:#5f6368">使用其他帳戶</b></div></div>`;
-  if (p === 'Google') return `${OA_LOGO.Google}<div class="oa-center"><div class="oa-chip">${oaAv('T')}${A.email}</div></div><div class="oa-h" style="font-size:20px">ASUS Router Portal 想要存取你的 Google 帳戶</div>
+  if (p === 'Google') return `${OA_LOGO.Google}<div class="oa-center"><div class="oa-chip">${oaAv('A')}${A.email}</div></div><div class="oa-h" style="font-size:20px">ASUS Router Portal 想要存取你的 Google 帳戶</div>
     <ul class="oa-note"><li>查看你的姓名與個人資料圖片</li><li>查看你的電子郵件地址</li></ul>${btns('繼續', '取消')}`;
   if (p === 'Facebook' && step === 1) return `${OA_LOGO.Facebook}<div class="oa-h">登入 Facebook</div><div class="oa-sub">使用你目前的 Facebook 帳號繼續</div>
-    <div class="oa-acc" onclick="oauthNext()">${oaAv('T', '#1877F2')}<div><b>${A.name}</b><span>以此身分繼續</span></div></div>
+    <div class="oa-acc" onclick="oauthNext()">${oaAv('A', '#1877F2')}<div><b>${A.name}</b><span>以此身分繼續</span></div></div>
     <div class="oa-btns"><button class="oa-btn pri full" style="background:${c}" onclick="oauthNext()">以 ${A.name} 的身分繼續</button></div>`;
   if (p === 'Facebook') return `${OA_LOGO.Facebook}<div class="oa-h" style="font-size:20px">ASUS Router Portal 將收到你的公開個人檔案與電子郵件地址</div>
-    <div class="oa-center" style="margin:10px 0"><div class="oa-chip">${oaAv('T', '#1877F2')}${A.name}</div></div>
+    <div class="oa-center" style="margin:10px 0"><div class="oa-chip">${oaAv('A', '#1877F2')}${A.name}</div></div>
     <div class="oa-note">你可以隨時在 Facebook 設定中移除 ASUS Router Portal 的存取權限。</div>${btns('繼續', '取消')}`;
   if (p === 'Apple' && step === 1) return `${OA_LOGO.Apple}<div class="oa-h">使用 Apple ID 登入「ASUS Router Portal」</div><div class="oa-sub">${A.name}</div>
     <div class="oa-opt${oauth.appleHide ? '' : ' on'}" onclick="oauth.appleHide=false;oauthRender()"><div class="rd"></div><div><b>分享我的電子郵件</b><span>${A.icloud}</span></div></div>
@@ -6795,7 +6795,7 @@ function oauthBodyHtml() {
     <div class="oa-center" style="cursor:pointer" onclick="oauthNext()">${oaQr()}</div><div class="oa-sub" style="margin:14px 0 0;font-size:12.5px">打開微信，點擊「掃一掃」</div>`;
   return `${OA_LOGO.WeChat}<div class="oa-center" style="margin-top:8px;cursor:pointer" onclick="oauthNext()"><div style="width:74px;height:74px;border-radius:50%;background:#07C160;margin:0 auto 14px;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
     <div class="oa-h" style="font-size:20px">掃描成功</div><div class="oa-sub">請在手機微信上點擊「確認登入」</div>
-    <div class="oa-chip" style="margin:6px auto 0">${oaAv('T', '#07C160')}${A.name}</div></div>`;
+    <div class="oa-chip" style="margin:6px auto 0">${oaAv('A', '#07C160')}${A.name}</div></div>`;
 }
 function oauthRender() {
   document.getElementById('oauth-host').textContent = OAUTH_META[oauth.p].host;
@@ -7892,7 +7892,7 @@ const TP_SCREENS = {
       <div class="tfa-body">
         <div style="text-align:center;margin:26px 0 22px;">
           <div style="width:96px;height:96px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">${tpProv(tpCond.provider, 56)}</div>
-          <div style="font-size:22px;color:#3a3d42;">tim yang</div><div style="font-size:16px;color:#6c6f75;">${tpCond.hasEmail ? TP_EMAIL : '尚未綁定 Email'}</div>
+          <div style="font-size:22px;color:#3a3d42;">asus123</div><div style="font-size:16px;color:#6c6f75;">${tpCond.hasEmail ? TP_EMAIL : '尚未綁定 Email'}</div>
         </div>
         <button class="tfa-option tp-sec-row${tpCond.tfaOn ? ' tp-sec-on' : ''}" onclick="tpGo('sec-home')"><span class="tp-sec-tile">${tpCond.tfaOn ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.8-7 9-4.1-1.2-7-4.8-7-9V6l7-3z" stroke="#1e8a46" stroke-width="1.8" stroke-linejoin="round" fill="#fff"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6" stroke="#1e8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : tfaI.key + '<i class="tp-dot" style="top:-3px;right:-3px;"></i>'}</span><span><div class="tfa-option-title">Two-step verification</div>${tpCond.tfaOn ? '<span class="tp-sec-pill">已開啟</span>' : '<div class="tfa-option-desc">未開啟 · 建議開啟</div>'}</span><span class="tfa-option-chev">${tfaI.chev}</span></button>
         <button class="tfa-option tp-sec-row" onclick="tpRsStart()"><span class="tp-sec-tile">${tfaI.wifi.replace(/#c26a00/g, '#2f6bdb')}</span><span><div class="tfa-option-title">重設路由器管理員密碼</div><div class="tfa-option-desc">忘記路由器密碼時使用</div></span><span class="tfa-option-chev">${tfaI.chev}</span></button>
@@ -7932,9 +7932,9 @@ const TP_SCREENS = {
     const chip = txt => `<div style="display:inline-flex;align-items:center;gap:8px;border:1.4px solid #c6c6cc;border-radius:22px;padding:7px 14px;font-size:15px;margin:14px 0 22px;">${tpProv(p, 20)}${txt}</div>`;
     let body;
     if (p === 'google') body = `<div style="font-size:30px;margin:6px 0 10px;">選擇帳戶</div><div style="font-size:15px;color:#444;margin-bottom:22px;">繼續使用「ASUS Networking」</div>
-      <div onclick="tpProviderGo()" style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;cursor:pointer;"><div style="width:42px;height:42px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;">${tpG(24)}</div><div><div style="font-size:17px;">tim yang</div><div style="font-size:14px;color:#6c6f75;">${TP_EMAIL}</div></div></div>`;
-    else if (p === 'apple') body = `<div style="font-size:26px;line-height:1.3;margin:6px 0 4px;">您即將${tp.reauthMode ? '重新' : ''}登入「ASUS Networking」</div>${chip('tim yang')}<div style="font-size:14.5px;color:#444;line-height:1.7;">「ASUS Networking」將收到你的姓名。<br>電子郵件：<b>已隱藏</b></div>${btns}`;
-    else body = `<div style="font-size:26px;line-height:1.3;margin:6px 0 4px;">以 tim yang 的身分繼續</div>${chip('tim yang')}<div style="font-size:14.5px;color:#444;line-height:1.7;">「ASUS Networking」將收到你的名稱和大頭貼。</div>${btns}`;
+      <div onclick="tpProviderGo()" style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;cursor:pointer;"><div style="width:42px;height:42px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;">${tpG(24)}</div><div><div style="font-size:17px;">asus123</div><div style="font-size:14px;color:#6c6f75;">${TP_EMAIL}</div></div></div>`;
+    else if (p === 'apple') body = `<div style="font-size:26px;line-height:1.3;margin:6px 0 4px;">您即將${tp.reauthMode ? '重新' : ''}登入「ASUS Networking」</div>${chip('asus123')}<div style="font-size:14.5px;color:#444;line-height:1.7;">「ASUS Networking」將收到你的姓名。<br>電子郵件：<b>已隱藏</b></div>${btns}`;
+    else body = `<div style="font-size:26px;line-height:1.3;margin:6px 0 4px;">以 asus123 的身分繼續</div>${chip('asus123')}<div style="font-size:14.5px;color:#444;line-height:1.7;">「ASUS Networking」將收到你的名稱和大頭貼。</div>${btns}`;
     return `<div class="tfa-app" style="background:#fff;">${bar}<div style="padding:18px 22px;">${body}</div></div>`;
   },
   // 5_008 Wait a few seconds…
@@ -7948,7 +7948,7 @@ const TP_SCREENS = {
   },
   // 5_009 Account Binding
   'login-bind'() {
-    const p = tp.loginProv || 'apple', label = p === 'google' ? TP_EMAIL : 'tim yang';
+    const p = tp.loginProv || 'apple', label = p === 'google' ? TP_EMAIL : 'asus123';
     return `<div class="tfa-app" style="background:#fff;text-align:center;">
       <div style="width:44px;height:5px;border-radius:3px;background:#c8c8cc;margin:-34px auto 0;"></div>
       <div style="font-size:22px;margin:40px 0 14px;color:#3a3d42;">Account Binding</div>
@@ -8465,7 +8465,7 @@ function tpSyncAccountLink() {
 const tpSocial = () => tp && tp.origin === 'app';
 // Portal 的帳號尚未綁定可用信箱（社群登入帶來的 ID／亂碼，或根本沒有 email）
 const tpPortalUnbound = () => !!(tpCond.emailBad || !tpCond.hasEmail);
-const tpAcctName = () => tpCond.emailBad ? TP_BAD_EMAIL : tpCond.hasEmail ? (tp.email || TP_EMAIL) : (tp.emailDraft || 'tim yang');   // 跟 Account 面板顯示同一個信箱（A3 是亂碼）
+const tpAcctName = () => tpCond.emailBad ? TP_BAD_EMAIL : tpCond.hasEmail ? (tp.email || TP_EMAIL) : (tp.emailDraft || 'asus123');   // 跟 Account 面板顯示同一個信箱（A3 是亂碼）
 function tpSocialReauth(back, fn) { tp.reauthBack = back; tp.reauthFn = fn; tp.reauthMode = true; tp.loginProv = tpCond.provider; tpGo('login-provider'); }
 function tpProviderBack() { if (tp.reauthMode) { tp.reauthMode = false; tpGo(tp.reauthBack || 'sec-home'); } else tpGo('login'); }
 function tpProviderGo() {
@@ -8482,7 +8482,7 @@ function tpAvIcon(n) {
 function tpDrawerTop() {
   if (tpGuest()) return `<div class="tp-dr-acct" style="cursor:default;"><div class="tp-dr-av" style="background:#2f7de1;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="9" r="3.6"/><path d="M7.5 20c.6-3.2 3.1-5 6.5-5s5.9 1.8 6.5 5"/><path d="M2.5 12h6M6 9l3 3-3 3"/></svg></div><div class="tp-dr-t" style="flex:1;">Not logged in</div><button class="tp-login-btn" onclick="tpGo('login')">Login</button></div>`;
   const p = tpCond.provider;
-  return `<div class="tp-dr-acct" onclick="tpGo('app-account')"><div class="tp-dr-av" style="position:relative;">${tpProv(p, 34)}${tpCond.tfaOn ? '<i style="position:absolute;right:-3px;bottom:-3px;display:flex;background:#fff;border-radius:50%;padding:1.5px;">' + tpCheckIc(16) + '</i>' : '<i class="tp-dot" style="top:0;right:0;"></i>'}</div><div><div class="tp-dr-t">${TP_PROV[p].name} <span style="color:#b0b3b8;">›</span></div><div class="tp-dr-s" style="color:#55585e;">${tpCond.hasEmail ? TP_EMAIL : 'tim yang'}</div></div></div>`;
+  return `<div class="tp-dr-acct" onclick="tpGo('app-account')"><div class="tp-dr-av" style="position:relative;">${tpProv(p, 34)}${tpCond.tfaOn ? '<i style="position:absolute;right:-3px;bottom:-3px;display:flex;background:#fff;border-radius:50%;padding:1.5px;">' + tpCheckIc(16) + '</i>' : '<i class="tp-dot" style="top:0;right:0;"></i>'}</div><div><div class="tp-dr-t">${TP_PROV[p].name} <span style="color:#b0b3b8;">›</span></div><div class="tp-dr-s" style="color:#55585e;">${tpCond.hasEmail ? TP_EMAIL : 'asus123'}</div></div></div>`;
 }
 function tpLoginStart(p) { tp.loginProv = p; tp.loginPerm = true; tpRepaint(); markCurrentPage('tp:login-perm'); }
 function tpLoginPermCancel() { tp.loginPerm = false; tpRepaint(); markCurrentPage('tp:login'); }
