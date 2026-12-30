@@ -2217,6 +2217,11 @@ body {
 
       <button class="signin-btn" onclick="doSignin()">Sign in</button>
 
+      <!-- 從「選擇登入方式」進來時，可以回去改選其他方式（Google／Facebook／Apple／WeChat） -->
+      <div id="signin-asus-back-row" style="text-align:center;margin-top:16px;display:none;">
+        <a href="#" onclick="goSignin(); return false;" style="font-size:13.5px;color:#1565C0;text-decoration:none;">&lsaquo; 其他登入方式</a>
+      </div>
+
     </div>
 
     <!-- Alternate top-level sign-in layout -- demo-only A/B comparison against
@@ -6232,6 +6237,7 @@ function goSigninAsus() {
   document.getElementById('view-signin-classic').classList.remove('active');
   document.getElementById('view-pincode-signup').classList.remove('active');
   document.getElementById('view-signin-asus').classList.add('active');
+  document.getElementById('signin-asus-back-row').style.display = signinLayoutVariant === 'icons' ? 'block' : 'none';   // 替代版型（1_014）沒有其他登入方式可回去
   markCurrentPage('view:signin-asus');
 }
 
