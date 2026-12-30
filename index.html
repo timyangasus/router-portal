@@ -3843,7 +3843,7 @@ body {
       <svg class="acc-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
-  <button class="account-logout-btn">Logout</button>
+  <button class="account-logout-btn" onclick="accountLogout()">Logout</button>
   <button class="account-delete-btn">Delete Account</button>
   <div class="account-footer">
     <div class="account-lang"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#888" stroke-width="1.5"/><path d="M12 3c-2.5 3-4 5.8-4 9s1.5 6 4 9M12 3c2.5 3 4 5.8 4 9s-1.5 6-4 9M3 12h18" stroke="#888" stroke-width="1.5"/></svg> Global / English</div>
@@ -6627,6 +6627,12 @@ function accountChangeEmail() {
   }
   if (tp.mailPending) { const p = tp.mailPending; tp.mail = { purpose:p.purpose, draft:p.draft, res:'ok', old:p.old }; tpGo('eb-wait'); return; }   // 驗證信已寄出、還在等：直接看「等待驗證」，不用重填信箱
   tpMailStart(tpPortalUnbound() ? 'bind' : 'account');   // 尚未綁定＝「帳號尚未認證」；已綁定＝「更改綁定信箱」
+}
+// Account 面板 Logout：關掉面板、回到 Sign in 頁（1_012），等於重新登入一次
+function accountLogout() {
+  closeAccountPanel();
+  const sel = document.getElementById('demo-flow-select'); if (sel) sel.value = 'signin';
+  switchDemoFlow('signin');
 }
 function closeAccountPanel() {
   document.getElementById('account-panel').classList.remove('show');
