@@ -8143,6 +8143,7 @@ const TP_SCREENS = {
       ok:{ icon:'check', tone:'green', t:'信箱驗證成功', p:`<b>${tpEsc(m.draft)}</b> 已綁定到這個帳號。`, btn: offer ? ['前往開啟雙因驗證', 'tpMailContinue(true)'] : ['完成', 'tpMailContinue()'] },
       expired:{ icon:'clock', tone:'amber', t:'驗證連結已過期', p:'驗證連結已超過 24 小時，請重新取得。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
       mismatch:{ icon:'warn', tone:'amber', t:'信箱驗證不一致', p:'與輸入的信箱不同，請重新驗證。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
+      used:{ icon:'warn', tone:'amber', t:'此信箱已被綁過', p:'這個信箱已綁定到其他帳號，請改用其他信箱。', btn:['重新輸入信箱', "tpGo('eb-input')"] },
       illegal:{ icon:'warn', tone:'amber', t:'無法驗證這個帳號', p:'此連結不屬於目前的帳號，請重新登入。', btn:['關閉', 'tpPortalClose()'] },
     }[m.res] || {};
     const okTop = `<div class="tfa-hero tp-solidcheck"><svg viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // 成功：綠底白勾，置中、大一點
@@ -8836,7 +8837,7 @@ function tpMailClick() {   // 示範：使用者在信箱點了驗證連結 → 
   const p = tp.mailPending; tp.mail = { purpose:p.purpose, draft:p.draft, res:'ok', old:p.old };
   tpGo('eb-verify');
   tpLater(() => tpDecision('點驗證連結後，雲端的判斷結果', [
-    ['驗證成功', 'ok'], ['驗證連結已過期（超過 24 小時）', 'expired'], ['信箱驗證不一致', 'mismatch'], ['非合法使用者', 'illegal'],
+    ['驗證成功', 'ok'], ['驗證連結已過期（超過 24 小時）', 'expired'], ['信箱驗證不一致', 'mismatch'], ['信箱已被綁過', 'used'], ['非合法使用者', 'illegal'],
   ].map(([l, r]) => [l, () => { tp.mail.res = r; tp.mailPending = null; if (r === 'ok') tpMailApply(); tpSyncAccountLink(); tpGo('eb-res'); }])), 1100);
 }
 // 驗證成功：信箱就已經綁定（不用等使用者按「完成」；從右上角叉掉也一樣生效）
@@ -9351,6 +9352,7 @@ const TP_PAGES = [
   ['5_081', 'eb-res-ok', 'Portal：信箱驗證成功（雙因還沒開：可選「前往開啟雙因驗證」或「完成，先不開啟」）', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'ok', old:TP_EMAIL }; tpGo('eb-res'); })],
   ['5_082', 'eb-res-expired', 'Portal：驗證連結已過期', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'expired', old:TP_EMAIL }; tpGo('eb-res'); })],
   ['5_083', 'eb-res-mismatch', 'Portal：信箱驗證不一致', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'mismatch', old:TP_EMAIL }; tpGo('eb-res'); })],
+  ['5_084', 'eb-res-used', 'Portal：信箱已被綁過', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'used', old:TP_EMAIL }; tpGo('eb-res'); })],
   ['5_085', 'eb-res-illegal', 'Portal：非合法使用者', () => tpJump({}, 'portal', () => { tp.mail = { purpose:'account', draft:'ann123@gmail.com', res:'illegal', old:TP_EMAIL }; tpGo('eb-res'); })],
   ['5_075', 'portal-no-auth', 'Portal：還沒有驗證器（QR 頁的小字連結）→ 先下載 Google／Microsoft Authenticator，附商店 QR 碼，裝好回 5_071', () => tpJump({}, 'portal', () => { tp.flow = 'enable'; tp.email = TP_EMAIL; tpGenPending(); tpGo('portal-no-auth'); })],
   ['5_072', 'rs-code@p', 'Portal：輸入驗證器 6 碼（單獨一頁；6 碼打錯就在 6 碼下面顯示錯誤，一直讓他重輸，不鎖定、不進下一步）', () => tpJump({ tfaOn:true }, 'portal', () => tpGo('rs-code'))],
